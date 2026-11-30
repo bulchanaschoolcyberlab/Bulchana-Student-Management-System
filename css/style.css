@@ -965,3 +965,148 @@ a {
     flex-direction: column;
   }
 }
+
+/* =====================================
+   BULCHANA LOGIN PAGE
+===================================== */
+
+.topbar {
+  min-height: 75px;
+  padding: 12px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border-bottom: 1px solid #e9edf3;
+}
+
+.topbar .brand {
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: #102747;
+}
+
+.topbar .brand span {
+  color: #1765c1;
+}
+
+.text-link {
+  color: #1765c1;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.auth-wrapper {
+  min-height: calc(100vh - 75px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 18px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(229,173,66,.12), transparent 25%),
+    linear-gradient(135deg, #f1f6ff, #eaf2fc);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 42px;
+  background: rgba(255,255,255,.96);
+  border: 1px solid #e5ebf3;
+  border-radius: 18px;
+  box-shadow: 0 25px 65px rgba(16,39,71,.12);
+}
+
+.auth-card .eyebrow {
+  color: #1765c1;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.auth-card h1 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 36px;
+  color: #102747;
+  margin: 12px 0 5px;
+}
+
+.auth-card .muted {
+  color: #718096;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.auth-card form label {
+  display: block;
+  margin: 17px 0 7px;
+  color: #25364b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.auth-card form input {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #d8e1ed;
+  border-radius: 8px;
+  background: #f9fbfe;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: .2s;
+}
+
+.auth-card form input:focus {
+  border-color: #1765c1;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(23,101,193,.10);
+}
+
+.auth-card .btn.full {
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px;
+  border: none;
+  cursor: pointer;
+}
+
+.auth-card .btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.auth-card .center {
+  text-align: center;
+  margin-top: 25px;
+  margin-bottom: 0;
+}
+
+.auth-card .center a {
+  color: #1765c1;
+  font-weight: 700;
+}
+
+.message {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.message.error {
+  padding: 12px;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+@media(max-width: 500px) {
+  .auth-card {
+    padding: 28px 22px;
+  }
+
+  .auth-card h1 {
+    font-size: 31px;
+  }
+}
