@@ -4,69 +4,269 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Student Registration | Bulchana School</title>
+<meta name="theme-color" content="#123b78">
+<title>Registration | Bulchana School</title>
+
 <link rel="stylesheet" href="css/style.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:25px 12px;background:#f1f5f9;font-family:Arial,sans-serif;color:#172554}
-.board{max-width:850px;margin:auto;background:white;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px #0001}
-header{background:#123b78;color:white;text-align:center;padding:30px}
+
+body{
+  margin:0;
+  padding:25px 12px;
+  background:#f1f5f9;
+  font-family:Arial,sans-serif;
+  color:#172554;
+}
+
+.board{
+  max-width:850px;
+  margin:auto;
+  background:white;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 8px 30px #0001;
+}
+
+header{
+  background:#123b78;
+  color:white;
+  text-align:center;
+  padding:30px;
+}
+
 header h1{margin:0 0 8px}
 header p{margin:0;color:#dbeafe}
+
 .content{padding:28px}
+
+.registration-switch{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-bottom:28px;
+}
+
+.switch-link{
+  display:block;
+  text-align:center;
+  text-decoration:none;
+  padding:16px 10px;
+  border:1px solid #dbeafe;
+  border-radius:11px;
+  background:#f8fafc;
+  color:#123b78;
+  font-weight:bold;
+  transition:.2s;
+}
+
+.switch-link.active{
+  background:#123b78;
+  color:white;
+  border-color:#123b78;
+}
+
+.switch-link:hover{
+  transform:translateY(-2px);
+  box-shadow:0 5px 15px #0001;
+}
+
+.switch-link small{
+  display:block;
+  font-weight:normal;
+  margin-top:6px;
+  opacity:.8;
+}
+
+.login-line{
+  text-align:center;
+  font-size:14px;
+  margin:0 0 25px;
+  color:#64748b;
+}
+
+.login-line a{
+  color:#2563eb;
+  font-weight:bold;
+  text-decoration:none;
+}
+
 section{margin-bottom:28px}
-h2{font-size:18px;color:#123b78;border-bottom:1px solid #e2e8f0;padding-bottom:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+
+h2{
+  font-size:18px;
+  color:#123b78;
+  border-bottom:1px solid #e2e8f0;
+  padding-bottom:12px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 18px;
+}
+
 .field{margin:12px 0}
 .full{grid-column:1/-1}
-label{display:block;font-weight:bold;font-size:14px;margin-bottom:7px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+
+label{
+  display:block;
+  font-weight:bold;
+  font-size:14px;
+  margin-bottom:7px;
+}
+
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  font-size:15px;
+  background:white;
+}
+
 textarea{min-height:85px}
-input:focus,select:focus,textarea:focus{outline:2px solid #bfdbfe;border-color:#2563eb}
-.payment{background:#eff6ff;padding:17px;border-radius:10px;line-height:1.9;overflow-wrap:anywhere}
-.notice{background:#fff7ed;color:#9a3412;padding:14px;border-radius:9px;font-size:13px;line-height:1.6;margin:15px 0}
-button{width:100%;padding:15px;border:0;border-radius:9px;background:#1d4ed8;color:white;font-size:16px;font-weight:bold}
-button:disabled{opacity:.6}
-#message{display:none;padding:14px;border-radius:9px;margin-top:15px;line-height:1.5;overflow-wrap:anywhere}
-.error{display:block!important;background:#fee2e2;color:#991b1b}
-.success{display:block!important;background:#dcfce7;color:#166534}
-footer{text-align:center;padding:20px;color:#94a3b8;font-size:12px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.content{padding:19px}}
+
+input:focus,select:focus,textarea:focus{
+  outline:2px solid #bfdbfe;
+  border-color:#2563eb;
+}
+
+.payment{
+  background:#eff6ff;
+  padding:17px;
+  border-radius:10px;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+}
+
+.notice{
+  background:#fff7ed;
+  color:#9a3412;
+  padding:14px;
+  border-radius:9px;
+  font-size:13px;
+  line-height:1.6;
+  margin:15px 0;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:9px;
+  background:#1d4ed8;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:disabled{opacity:.6;cursor:not-allowed}
+
+#message{
+  display:none;
+  padding:14px;
+  border-radius:9px;
+  margin-top:15px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.error{
+  display:block!important;
+  background:#fee2e2;
+  color:#991b1b;
+}
+
+.success{
+  display:block!important;
+  background:#dcfce7;
+  color:#166534;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  color:#94a3b8;
+  font-size:12px;
+}
+
+footer a{
+  color:#2563eb;
+  text-decoration:none;
+}
+
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .content{padding:19px}
+  .registration-switch{gap:8px}
+  .switch-link{font-size:13px;padding:13px 7px}
+}
 </style>
 </head>
 
 <body>
+
 <div class="board">
+
 <header>
-<h1>Bulchana School</h1>
-<p>Student Registration Portal</p>
+  <h1>Bulchana School</h1>
+  <p>Registration Portal</p>
 </header>
 
 <div class="content">
+
+<!-- REGISTRATION TYPE SWITCH -->
+<div class="registration-switch">
+
+  <a href="registration.html" class="switch-link active">
+    Student Registration
+    <small>Register as a student</small>
+  </a>
+
+  <a href="teacher/register.html" class="switch-link">
+    Teacher Registration
+    <small>Register as a teacher</small>
+  </a>
+
+</div>
+
+<p class="login-line">
+  Already have an account?
+  <a href="login.html">Login here</a>
+</p>
+
 <form id="registrationForm">
 
 <section>
 <h2>01 — Personal Information</h2>
+
 <div class="grid">
+
 <div class="field">
 <label>First Name *</label>
 <input id="first_name" required>
 </div>
+
 <div class="field">
 <label>Middle Name *</label>
 <input id="middle_name" required>
 </div>
+
 <div class="field">
 <label>Last Name *</label>
 <input id="last_name" required>
 </div>
+
 <div class="field">
 <label>Date of Birth *</label>
 <input id="date_of_birth" type="date" required>
 </div>
+
 <div class="field">
 <label>Gender *</label>
 <select id="gender" required>
@@ -75,20 +275,25 @@ footer{text-align:center;padding:20px;color:#94a3b8;font-size:12px}
 <option value="Female">Female</option>
 </select>
 </div>
+
 <div class="field">
 <label>Phone Number *</label>
 <input id="phone_number" type="tel" required>
 </div>
+
 <div class="field full">
 <label>Home Address *</label>
 <textarea id="address" required></textarea>
 </div>
+
 </div>
 </section>
 
 <section>
 <h2>02 — Academic Information</h2>
+
 <div class="grid">
+
 <div class="field">
 <label>Applying Grade *</label>
 <select id="current_grade" required>
@@ -99,6 +304,7 @@ footer{text-align:center;padding:20px;color:#94a3b8;font-size:12px}
 <option value="Grade 12">Grade 12</option>
 </select>
 </div>
+
 <div class="field" id="streamBox" style="display:none">
 <label>Preferred Stream</label>
 <select id="stream">
@@ -107,63 +313,87 @@ footer{text-align:center;padding:20px;color:#94a3b8;font-size:12px}
 <option value="Social Science">Social Science</option>
 </select>
 </div>
+
 </div>
 </section>
 
 <section>
 <h2>03 — Student Account</h2>
+
 <div class="grid">
+
 <div class="field">
 <label>Email Address *</label>
 <input id="email" type="email" required>
 </div>
+
 <div class="field">
 <label>Password *</label>
 <input id="password" type="password" minlength="8" required>
 </div>
+
 <div class="field full">
 <label>Confirm Password *</label>
 <input id="confirm_password" type="password" minlength="8" required>
 </div>
+
 </div>
 </section>
 
 <section>
 <h2>04 — Registration Payment</h2>
+
 <div class="payment" id="paymentDetails">
 Loading school payment details...
 </div>
+
 <div class="grid">
+
 <div class="field">
 <label>Depositor Name *</label>
 <input id="depositor_name" required>
 </div>
+
 <div class="field">
 <label>Payment Reference *</label>
 <input id="payment_reference" required>
 </div>
+
 <div class="field">
 <label>Amount Deposited *</label>
 <input id="deposited_amount" type="number" min="0.01" step="0.01" required>
 </div>
+
 <div class="field">
 <label>Deposit Date *</label>
 <input id="deposit_date" type="date" required>
 </div>
+
 </div>
+
 <div class="notice">
 Your registration payment is mandatory. Your application will remain pending until an administrator verifies your payment. Submitting payment details does not activate your account.
 </div>
+
 </section>
 
-<button type="submit" id="submitButton">Submit Registration</button>
+<button type="submit" id="submitButton">
+Submit Registration
+</button>
+
 <div id="message"></div>
+
 </form>
 </div>
 
 <footer>
-Bulchana School | Student Management System
+  Bulchana School | Student Management System
+  <br><br>
+  <a href="index.html">Back to Home</a>
+  <br><br>
+  Prepared and Developed by the IT Department
 </footer>
+
 </div>
 
 <script>
@@ -173,13 +403,20 @@ const endpoint =
 const form = document.getElementById("registrationForm");
 const message = document.getElementById("message");
 const button = document.getElementById("submitButton");
+
 const grade = document.getElementById("current_grade");
 const streamBox = document.getElementById("streamBox");
 const stream = document.getElementById("stream");
 
 grade.addEventListener("change", () => {
   const show = ["Grade 11","Grade 12"].includes(grade.value);
+
   streamBox.style.display = show ? "block" : "none";
+
+  if (!show) {
+    stream.value = "";
+  }
+
   stream.required = false;
 });
 
@@ -191,6 +428,7 @@ async function callBackend(payload) {
 
   if(error) throw error;
   if(data?.error) throw new Error(data.error);
+
   return data;
 }
 
@@ -200,6 +438,10 @@ async function loadPaymentSettings() {
   try {
     const result = await callBackend({action:"config"});
     const s = result.settings;
+
+    if (!s) {
+      throw new Error("Payment settings are not configured.");
+    }
 
     box.replaceChildren();
 
@@ -211,13 +453,20 @@ async function loadPaymentSettings() {
     ].forEach(([label,value]) => {
       const line = document.createElement("div");
       const strong = document.createElement("strong");
+
       strong.textContent = label + ": ";
-      line.append(strong,document.createTextNode(value || "Not configured"));
+
+      line.append(
+        strong,
+        document.createTextNode(value || "Not configured")
+      );
+
       box.appendChild(line);
     });
 
     document.getElementById("deposited_amount").value =
       s.registration_fee_amount || "";
+
   } catch(error) {
     box.textContent = "Unable to load school payment details.";
   }
@@ -230,6 +479,7 @@ function showMessage(text,type) {
 
 form.addEventListener("submit",async event => {
   event.preventDefault();
+
   message.className = "";
 
   const password = document.getElementById("password").value;
@@ -255,12 +505,13 @@ form.addEventListener("submit",async event => {
       first_name:document.getElementById("first_name").value.trim(),
       middle_name:document.getElementById("middle_name").value.trim(),
       last_name:document.getElementById("last_name").value.trim(),
+
       date_of_birth:document.getElementById("date_of_birth").value,
       gender:document.getElementById("gender").value,
       address:document.getElementById("address").value.trim(),
       phone_number:document.getElementById("phone_number").value.trim(),
-      current_grade:grade.value,
 
+      current_grade:grade.value,
       stream:stream.value || null,
 
       email:document.getElementById("email").value.trim(),
@@ -281,7 +532,11 @@ form.addEventListener("submit",async event => {
     streamBox.style.display = "none";
 
   } catch(error) {
-    showMessage(error.message || "Registration failed.","error");
+    showMessage(
+      error.message || "Registration failed.",
+      "error"
+    );
+
   } finally {
     button.disabled = false;
     button.textContent = "Submit Registration";
@@ -290,5 +545,6 @@ form.addEventListener("submit",async event => {
 
 loadPaymentSettings();
 </script>
+
 </body>
 </html>
