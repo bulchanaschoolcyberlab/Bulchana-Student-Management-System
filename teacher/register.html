@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b50">
 <title>Teacher Registration | Bulchana School</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -11,122 +13,102 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:25px 15px;
+  min-height:100vh;
+  font-family:'DM Sans',sans-serif;
+  background:#f2f5fa;
+  color:#17243a;
+  display:flex;
+  justify-content:center;
+  align-items:center;
 }
 
-body {
-  margin: 0;
-  padding: 25px 15px;
-  min-height: 100vh;
-  font-family: 'DM Sans', sans-serif;
-  background: #f2f5fa;
-  color: #17243a;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.card{
+  width:100%;
+  max-width:510px;
+  background:white;
+  padding:32px;
+  border-radius:18px;
+  box-shadow:0 12px 40px rgba(20,40,80,.09);
 }
 
-.card {
-  width: 100%;
-  max-width: 510px;
-  background: white;
-  padding: 32px;
-  border-radius: 18px;
-  box-shadow: 0 12px 40px rgba(20,40,80,.09);
+.brand{text-align:center;margin-bottom:25px}
+.brand h1{color:#102b50;margin:0;font-size:25px}
+.brand p{color:#718096;margin-top:7px;font-size:14px}
+
+h2{font-size:19px;margin-bottom:20px}
+
+label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin:14px 0 6px;
 }
 
-.brand {
-  text-align: center;
-  margin-bottom: 25px;
+input{
+  width:100%;
+  padding:13px;
+  border:1px solid #dce3ed;
+  border-radius:9px;
+  font:inherit;
+  outline:none;
 }
 
-.brand h1 {
-  color: #102b50;
-  margin: 0;
-  font-size: 25px;
+input:focus{border-color:#2563eb}
+
+button{
+  width:100%;
+  border:0;
+  border-radius:9px;
+  padding:14px;
+  margin-top:22px;
+  background:#153b70;
+  color:white;
+  font:inherit;
+  font-weight:700;
+  cursor:pointer;
 }
 
-.brand p {
-  color: #718096;
-  margin-top: 7px;
-  font-size: 14px;
+button:disabled{opacity:.6;cursor:not-allowed}
+
+#message{
+  display:none;
+  padding:13px;
+  border-radius:9px;
+  margin-top:18px;
+  font-size:14px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
 }
 
-h2 {
-  font-size: 19px;
-  margin-bottom: 20px;
+.success{
+  display:block!important;
+  background:#e8f7ee;
+  color:#176638;
 }
 
-label {
-  display: block;
-  font-size: 13px;
-  font-weight: 700;
-  margin: 14px 0 6px;
+.error{
+  display:block!important;
+  background:#fff0f0;
+  color:#a52828;
 }
 
-input {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #dce3ed;
-  border-radius: 9px;
-  font: inherit;
-  outline: none;
+.note{
+  text-align:center;
+  font-size:12px;
+  color:#7b8798;
+  margin-top:20px;
+  line-height:2;
 }
 
-input:focus {
-  border-color: #2563eb;
-}
-
-button {
-  width: 100%;
-  border: 0;
-  border-radius: 9px;
-  padding: 14px;
-  margin-top: 22px;
-  background: #153b70;
-  color: white;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .6;
-}
-
-#message {
-  display: none;
-  padding: 13px;
-  border-radius: 9px;
-  margin-top: 18px;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.success {
-  display: block !important;
-  background: #e8f7ee;
-  color: #176638;
-}
-
-.error {
-  display: block !important;
-  background: #fff0f0;
-  color: #a52828;
-}
-
-.note {
-  text-align: center;
-  font-size: 12px;
-  color: #7b8798;
-  margin-top: 20px;
-}
-
-.note a {
-  color: #2459a6;
-  text-decoration: none;
-  font-weight: 700;
+.note a{
+  color:#2459a6;
+  text-decoration:none;
+  font-weight:700;
 }
 </style>
 </head>
@@ -145,13 +127,13 @@ button:disabled {
   <form id="teacherForm">
 
     <label>First Name *</label>
-    <input id="firstName" type="text" required>
+    <input id="firstName" type="text" autocomplete="given-name" required>
 
     <label>Middle Name</label>
     <input id="middleName" type="text">
 
     <label>Last Name *</label>
-    <input id="lastName" type="text" required>
+    <input id="lastName" type="text" autocomplete="family-name" required>
 
     <label>Phone Number *</label>
     <input id="phone" type="tel" required>
@@ -160,13 +142,13 @@ button:disabled {
     <input id="specialization" type="text" placeholder="Example: Mathematics" required>
 
     <label>Email Address *</label>
-    <input id="email" type="email" required>
+    <input id="email" type="email" autocomplete="email" required>
 
     <label>Password *</label>
-    <input id="password" type="password" minlength="6" required>
+    <input id="password" type="password" minlength="8" autocomplete="new-password" required>
 
     <label>Confirm Password *</label>
-    <input id="confirmPassword" type="password" minlength="6" required>
+    <input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required>
 
     <label>Admin Invitation Code *</label>
     <input id="code" type="text" autocomplete="off" required>
@@ -177,11 +159,16 @@ button:disabled {
 
   </form>
 
-  <div id="message"></div>
+  <div id="message" role="status" aria-live="polite"></div>
 
   <div class="note">
     Already registered?
     <a href="../login.html">Login here</a>
+    <br>
+    Applying as a student?
+    <a href="../registration.html">Student Registration</a>
+    <br>
+    <a href="../index.html">Back to Home</a>
   </div>
 
 </main>
@@ -193,125 +180,145 @@ const form = document.getElementById("teacherForm");
 const message = document.getElementById("message");
 const submitButton = document.getElementById("submitButton");
 
-function showMessage(text, type) {
+function showMessage(text,type){
   message.textContent = text;
   message.className = type;
 }
 
-function setLoading(loading, text) {
+function setLoading(loading,text){
   submitButton.disabled = loading;
   submitButton.textContent = text;
 }
 
-async function finishTeacherRegistration(user) {
+async function finishTeacherRegistration(user){
 
   const details = user.user_metadata || {};
 
-  const { data: profile, error: profileError } = await db
+  const {data:profile,error:profileError} = await db
     .from("user_profiles")
-    .select("role, teacher_id")
-    .eq("user_id", user.id)
+    .select("role,teacher_id")
+    .eq("user_id",user.id)
     .maybeSingle();
 
-  if (profileError) {
+  if(profileError){
     throw new Error(profileError.message);
   }
 
-  if (profile && profile.role === "teacher") {
-
-    const { error } = await db.auth.updateUser({
-      data: {
-        teacher_registration_completed: true
-      }
-    });
-
-    if (error) throw error;
+  // Account already registered successfully.
+  if(profile && profile.role === "teacher"){
 
     showMessage(
       "Your teacher account is ready. Opening your dashboard...",
       "success"
     );
 
-    setTimeout(() => {
+    setTimeout(()=>{
       window.location.href = "dashboard.html";
-    }, 1500);
+    },1500);
 
     return;
   }
 
-  if (details.teacher_registration_completed === true) {
+  // Prevent accidental attempts to register an unrelated account.
+  if(!details.teacher_invitation_code){
     throw new Error(
-      "Your registration status needs administrator assistance."
+      "Teacher invitation details were not found. Please start registration using your invitation code."
     );
   }
 
-  if (!details.teacher_invitation_code) {
+  // Make sure all required information was saved during signup.
+  if(
+    !details.teacher_first_name ||
+    !details.teacher_last_name ||
+    !details.teacher_phone_number ||
+    !details.teacher_specialization
+  ){
     throw new Error(
-      "Your invitation details are missing. Please contact the administrator."
+      "Some teacher registration details are missing. Please contact the administrator."
     );
   }
 
-  setLoading(true, "Completing registration...");
+  if(details.teacher_registration_completed === true){
+    throw new Error(
+      "Your registration is marked as completed, but your teacher profile was not found. Please contact the administrator."
+    );
+  }
 
-  const { error } = await db.rpc(
+  setLoading(true,"Completing registration...");
+
+  const {error} = await db.rpc(
     "register_teacher_with_code",
     {
-      p_code: details.teacher_invitation_code,
-      p_first_name: details.teacher_first_name,
-      p_middle_name: details.teacher_middle_name || null,
-      p_last_name: details.teacher_last_name,
-      p_phone_number: details.teacher_phone_number,
-      p_subject_specialization: details.teacher_specialization
+      p_code:details.teacher_invitation_code,
+      p_first_name:details.teacher_first_name,
+      p_middle_name:details.teacher_middle_name || null,
+      p_last_name:details.teacher_last_name,
+      p_phone_number:details.teacher_phone_number,
+      p_subject_specialization:details.teacher_specialization
     }
   );
 
-  if (error) throw error;
+  if(error) throw error;
 
-  const { error: updateError } = await db.auth.updateUser({
-    data: {
-      teacher_registration_completed: true
+  const {error:updateError} = await db.auth.updateUser({
+    data:{
+      teacher_registration_completed:true
     }
   });
 
-  if (updateError) throw updateError;
+  if(updateError) throw updateError;
 
   showMessage(
     "Teacher registration successful! The administrator must now assign your classes and subjects.",
     "success"
   );
 
-  setTimeout(() => {
+  setTimeout(()=>{
     window.location.href = "dashboard.html";
-  }, 2500);
+  },2500);
 }
 
-async function checkConfirmationReturn() {
+
+// FIX: Only process a session if it contains teacher invitation metadata.
+async function checkConfirmationReturn(){
 
   const {
-    data: { session },
+    data:{session},
     error
   } = await db.auth.getSession();
 
-  if (error) {
-    showMessage(error.message, "error");
+  if(error){
+    showMessage(error.message,"error");
     return;
   }
 
-  if (session) {
+  if(!session){
+    return;
+  }
 
-    form.style.display = "none";
+  const details = session.user.user_metadata || {};
 
-    try {
-      await finishTeacherRegistration(session.user);
-    } catch (err) {
-      form.style.display = "block";
-      setLoading(false, "Create Teacher Account");
-      showMessage(err.message, "error");
-    }
+  // An existing admin/student session is not a teacher confirmation.
+  if(!details.teacher_invitation_code){
+    return;
+  }
+
+  form.style.display = "none";
+
+  try{
+    await finishTeacherRegistration(session.user);
+
+  }catch(err){
+
+    form.style.display = "block";
+    setLoading(false,"Create Teacher Account");
+    showMessage(err.message || "Unable to complete registration.","error");
+
   }
 }
 
-form.addEventListener("submit", async function(event) {
+
+form.addEventListener("submit",async function(event){
 
   event.preventDefault();
 
@@ -328,73 +335,87 @@ form.addEventListener("submit", async function(event) {
   const confirmPassword = document.getElementById("confirmPassword").value;
   const code = document.getElementById("code").value.trim().toUpperCase();
 
-  if (password !== confirmPassword) {
-    showMessage("Your passwords do not match.", "error");
+  if(password.length < 8){
+    showMessage("Password must have at least 8 characters.","error");
     return;
   }
 
-  setLoading(true, "Creating account...");
+  if(password !== confirmPassword){
+    showMessage("Your passwords do not match.","error");
+    return;
+  }
 
-  try {
+  setLoading(true,"Creating account...");
+
+  try{
 
     const redirectUrl =
       window.location.origin + window.location.pathname;
 
-    const { data, error } = await db.auth.signUp({
+    const {data,error} = await db.auth.signUp({
 
-      email: email,
-      password: password,
+      email:email,
+      password:password,
 
-      options: {
-        emailRedirectTo: redirectUrl,
+      options:{
+        emailRedirectTo:redirectUrl,
 
-        data: {
-          teacher_first_name: firstName,
-          teacher_middle_name: middleName,
-          teacher_last_name: lastName,
-          teacher_phone_number: phone,
-          teacher_specialization: specialization,
-          teacher_invitation_code: code,
-          teacher_registration_completed: false
+        data:{
+          teacher_first_name:firstName,
+          teacher_middle_name:middleName,
+          teacher_last_name:lastName,
+          teacher_phone_number:phone,
+          teacher_specialization:specialization,
+          teacher_invitation_code:code,
+          teacher_registration_completed:false
         }
       }
+
     });
 
-    if (error) throw error;
+    if(error) throw error;
 
-    if (data.session) {
+    if(data.session){
 
       form.style.display = "none";
+
       await finishTeacherRegistration(data.user);
 
-    } else {
+    }else{
 
       form.style.display = "none";
 
       showMessage(
-        "Account created! Please check your email and confirm your email address. You will return here to complete your teacher registration.",
+        "Your account signup was accepted! Please check your email and confirm your email address. After confirmation, you will return here to complete teacher registration.",
         "success"
       );
+
     }
 
-  } catch (err) {
+  }catch(err){
 
     form.style.display = "block";
-    setLoading(false, "Create Teacher Account");
-    showMessage(err.message, "error");
+    setLoading(false,"Create Teacher Account");
+    showMessage(err.message || "Registration failed.","error");
 
   }
 
 });
 
-if (!db) {
+
+if(!db){
+
   form.style.display = "none";
+
   showMessage(
     "Supabase did not load. Please check your internet connection and JavaScript files.",
     "error"
   );
-} else {
+
+}else{
+
   checkConfirmationReturn();
+
 }
 </script>
 
