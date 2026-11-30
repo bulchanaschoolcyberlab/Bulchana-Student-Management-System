@@ -8,3 +8,6 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+
+// Make the client available to other pages
+window.supabaseClient = supabaseClient;
