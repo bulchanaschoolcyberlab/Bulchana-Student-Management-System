@@ -2,95 +2,611 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Dashboard | Bulchana SMS</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../js/supabase.js"></script>
-  <script src="../js/auth.js"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, sans-serif; background: #f1f5f9; color: #172033; }
-    header { background: #123b70; color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    header h2 { margin: 0; }
-    button { border: 0; border-radius: 7px; padding: 11px 16px; cursor: pointer; font-weight: bold; }
-    .logout { background: white; color: #123b70; }
-    main { max-width: 1000px; margin: 25px auto; padding: 0 16px; }
-    .panel, .stat { background: white; padding: 20px; border-radius: 12px; margin-bottom: 18px; box-shadow: 0 2px 9px #0000000c; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; }
-    .stat strong { display: block; font-size: 25px; color: #123b70; margin-top: 8px; }
-    h1 { margin-top: 0; }
-    .muted { color: #64748b; }
-    .message { padding: 12px; background: #eff6ff; border-radius: 8px; }
-    .error { background: #fee2e2; color: #991b1b; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 500px; }
-    th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e2e8f0; }
-    th { background: #f8fafc; }
-    footer { text-align: center; color: #64748b; padding: 25px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102747">
+<title>Student Portal | Bulchana School</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/auth.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#102747;
+  --blue:#1d4e89;
+  --gold:#d7ad55;
+  --bg:#f3f6fa;
+  --white:#fff;
+  --text:#18283e;
+  --muted:#718096;
+  --border:#e5ebf2;
+  --green:#16845b;
+  --red:#c03939;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"DM Sans",Arial,sans-serif;
+}
+button {font:inherit;cursor:pointer}
+header {
+  background:var(--navy);
+  color:white;
+  padding:17px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.brand {display:flex;align-items:center;gap:12px}
+.logo {
+  width:43px;height:43px;border-radius:12px;
+  display:grid;place-items:center;
+  background:#ffffff18;color:var(--gold);
+  font-family:Manrope;font-weight:800;font-size:19px;
+}
+.brand h2 {font:800 17px Manrope;margin:0}
+.brand p {margin:3px 0 0;color:#c8d4e3;font-size:11px}
+.logout {
+  background:white;color:var(--navy);
+  border:0;border-radius:9px;padding:10px 15px;font-weight:700;
+}
+.layout {
+  max-width:1250px;margin:28px auto;padding:0 18px;
+  display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;
+}
+.sidebar {
+  background:white;border:1px solid var(--border);
+  border-radius:15px;padding:14px;height:max-content;
+  position:sticky;top:15px;
+}
+.sidebar-label {
+  color:#94a3b8;font-size:10px;font-weight:800;
+  letter-spacing:1.3px;padding:12px 10px 8px;
+}
+.nav-btn {
+  width:100%;display:flex;align-items:center;gap:11px;
+  padding:12px 11px;border:0;border-radius:9px;
+  background:transparent;color:#526176;text-align:left;
+  font-size:13px;font-weight:700;margin:2px 0;
+}
+.nav-btn:hover,.nav-btn.active {
+  background:#edf3fa;color:var(--blue);
+}
+.nav-icon {width:21px;text-align:center;font-size:16px}
+.content {min-width:0}
+.welcome {
+  background:linear-gradient(120deg,#102747,#1d4e89);
+  color:white;border-radius:17px;padding:25px;
+  margin-bottom:19px;position:relative;overflow:hidden;
+}
+.welcome:after {
+  content:"";position:absolute;width:190px;height:190px;
+  border:1px solid #ffffff20;border-radius:50%;
+  right:-45px;top:-80px;
+}
+.welcome small {color:#d4dfec;font-weight:600}
+.welcome h1 {font:800 25px Manrope;margin:8px 0}
+.welcome p {color:#d5dfec;margin:0;font-size:13px}
+.year-label {
+  display:inline-block;margin-top:17px;padding:7px 11px;
+  border:1px solid #ffffff35;border-radius:8px;
+  font-size:12px;color:#fff;
+}
+.panel {
+  background:white;border:1px solid var(--border);
+  border-radius:14px;padding:20px;margin-bottom:18px;
+}
+.panel h2 {font:800 17px Manrope;margin:0 0 16px}
+.panel h3 {font:700 14px Manrope;margin:0 0 12px}
+.stats {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;margin-bottom:19px;
+}
+.stat {
+  background:white;border:1px solid var(--border);
+  border-radius:13px;padding:17px;min-width:0;
+}
+.stat span {font-size:12px;color:var(--muted);font-weight:600}
+.stat strong {
+  display:block;font:800 20px Manrope;color:var(--navy);
+  margin-top:9px;overflow-wrap:anywhere;
+}
+.info-grid {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+}
+.info-item {
+  background:#f7f9fc;border:1px solid #edf1f6;
+  border-radius:10px;padding:13px;min-width:0;
+}
+.info-item small {display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
+.info-item strong {font-size:13px;overflow-wrap:anywhere}
+.message {
+  background:#eff6ff;color:#245184;border-radius:9px;
+  padding:13px;font-size:13px;line-height:1.6;
+}
+.message.error {background:#fff0f0;color:#a12d2d}
+.message.success {background:#eaf8f1;color:#176b4c}
+.message.warning {background:#fff7e8;color:#805b18}
+.badge {
+  display:inline-block;padding:5px 9px;border-radius:20px;
+  background:#edf2f7;color:#536273;font-size:11px;font-weight:800;
+}
+.badge.green {background:#e6f6ee;color:#16845b}
+.badge.red {background:#ffeded;color:#b83232}
+.badge.gold {background:#fff4d9;color:#946b17}
+.table-wrap {overflow-x:auto}
+table {width:100%;border-collapse:collapse;min-width:560px;font-size:12px}
+th,td {padding:12px 10px;text-align:left;border-bottom:1px solid var(--border)}
+th {background:#f7f9fc;color:#64748b;font-size:11px}
+td {color:#344256}
+.empty {padding:18px;text-align:center;color:var(--muted);font-size:13px}
+.section-page {display:none}
+.section-page.active {display:block}
+.profile-head {display:flex;align-items:center;gap:15px;margin-bottom:20px}
+.avatar {
+  width:58px;height:58px;border-radius:50%;
+  display:grid;place-items:center;background:#e5edf8;
+  color:var(--blue);font:800 22px Manrope;
+}
+.profile-head h3 {margin:0 0 5px}
+.profile-head p {margin:0;color:var(--muted);font-size:12px}
+.final-result {
+  border:1px dashed #cbd5e1;border-radius:12px;
+  padding:18px;text-align:center;margin-top:15px;
+}
+.final-result strong {display:block;font:800 21px Manrope;margin:8px}
+footer {text-align:center;padding:25px;color:#8290a2;font-size:11px}
+.loading {color:var(--muted);font-size:13px}
+@media(max-width:760px) {
+  .layout {grid-template-columns:1fr;margin:17px auto}
+  .sidebar {position:static;display:flex;overflow-x:auto;gap:5px;padding:8px}
+  .sidebar-label {display:none}
+  .nav-btn {width:auto;white-space:nowrap;padding:10px;font-size:11px}
+  .nav-icon {display:none}
+  .stats {grid-template-columns:1fr 1fr}
+  .welcome {padding:21px}
+}
+@media(max-width:420px) {
+  .stats {grid-template-columns:1fr}
+  .info-grid {grid-template-columns:1fr 1fr}
+  .panel {padding:15px}
+}
+</style>
 </head>
+
 <body>
 
 <header>
-  <h2>Bulchana SMS — Student</h2>
-  <button class="logout" onclick="logout()">Log out</button>
+  <div class="brand">
+    <div class="logo">B</div>
+    <div>
+      <h2>Bulchana School</h2>
+      <p>Student Management System</p>
+    </div>
+  </div>
+  <button class="logout" onclick="logout()">Log out ↗</button>
 </header>
 
-<main>
-  <section class="panel">
-    <h1>Student Dashboard</h1>
-    <p id="studentName" class="muted">Loading your account...</p>
-    <p id="studentNumber" class="muted"></p>
-  </section>
+<div class="layout">
 
-  <section class="stats">
-    <div class="stat">
-      Current Grade
-      <strong id="grade">—</strong>
+  <aside class="sidebar">
+    <div class="sidebar-label">STUDENT MENU</div>
+
+    <button class="nav-btn active" onclick="showPage('overview',this)">
+      <span class="nav-icon">⌂</span> Overview
+    </button>
+    <button class="nav-btn" onclick="showPage('profile',this)">
+      <span class="nav-icon">♙</span> My Profile
+    </button>
+    <button class="nav-btn" onclick="showPage('academics',this)">
+      <span class="nav-icon">▤</span> My Academics
+    </button>
+    <button class="nav-btn" onclick="showPage('results',this)">
+      <span class="nav-icon">▥</span> My Results
+    </button>
+    <button class="nav-btn" onclick="showPage('attendance',this)">
+      <span class="nav-icon">✓</span> Attendance
+    </button>
+    <button class="nav-btn" onclick="showPage('timetable',this)">
+      <span class="nav-icon">▦</span> Timetable
+    </button>
+    <button class="nav-btn" onclick="showPage('history',this)">
+      <span class="nav-icon">◷</span> Academic History
+    </button>
+    <button class="nav-btn" onclick="showPage('payments',this)">
+      <span class="nav-icon">◇</span> My Payments
+    </button>
+    <button class="nav-btn" onclick="showPage('announcements',this)">
+      <span class="nav-icon">♧</span> Announcements
+    </button>
+  </aside>
+
+  <main class="content">
+
+    <div id="accessMessage" class="panel" style="display:none">
+      <h2>Account information</h2>
+      <div id="accessText" class="message warning"></div>
     </div>
-    <div class="stat">
-      Registration Status
-      <strong id="registrationStatus">—</strong>
-    </div>
-    <div class="stat">
-      Student Status
-      <strong id="studentStatus">—</strong>
-    </div>
-  </section>
 
-  <section class="panel">
-    <h2>My Class</h2>
-    <div id="classInfo" class="message">Loading class information...</div>
-  </section>
+    <!-- OVERVIEW -->
+    <section id="overview" class="section-page active">
+      <div class="welcome">
+        <small>WELCOME TO YOUR STUDENT PORTAL</small>
+        <h1 id="welcomeName">Loading your account...</h1>
+        <p>Your academic information, results and school updates in one place.</p>
+        <div class="year-label" id="welcomeYear">Academic year: Loading...</div>
+      </div>
 
-  <section class="panel">
-    <h2>My Results</h2>
-    <div id="results" class="message">Loading results...</div>
-  </section>
+      <div class="stats">
+        <div class="stat">
+          <span>Current Grade</span>
+          <strong id="grade">—</strong>
+        </div>
+        <div class="stat">
+          <span>Section</span>
+          <strong id="section">—</strong>
+        </div>
+        <div class="stat">
+          <span>Roll Number</span>
+          <strong id="rollNumber">Not assigned</strong>
+        </div>
+      </div>
 
-  <section class="panel">
-    <h2>My Payments</h2>
-    <div id="payments" class="message">Loading payment information...</div>
-  </section>
-</main>
+      <div class="panel">
+        <h2>My Student Information</h2>
+        <div class="profile-head">
+          <div class="avatar" id="avatar">B</div>
+          <div>
+            <h3 id="overviewName">Loading...</h3>
+            <p id="overviewNumber">Student number: —</p>
+          </div>
+        </div>
+        <div class="info-grid">
+          <div class="info-item"><small>Grade</small><strong id="overviewGrade">—</strong></div>
+          <div class="info-item"><small>Stream</small><strong id="overviewStream">—</strong></div>
+          <div class="info-item"><small>Section</small><strong id="overviewSection">—</strong></div>
+          <div class="info-item"><small>Class</small><strong id="overviewClass">—</strong></div>
+          <div class="info-item"><small>Academic Year</small><strong id="overviewYear">—</strong></div>
+          <div class="info-item"><small>Student Status</small><strong id="overviewStatus">—</strong></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Registration Status</h2>
+        <div id="registrationMessage" class="message">Loading registration status...</div>
+      </div>
+
+      <div class="panel">
+        <h2>Final Academic Decision</h2>
+        <div class="final-result">
+          <span class="badge gold">Awaiting publication</span>
+          <strong>Not published yet</strong>
+          <p class="muted">Your final PASS or DETAIN decision will appear here after the school approves and publishes annual results.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="section-page">
+      <div class="panel">
+        <h2>My Profile</h2>
+        <div class="profile-head">
+          <div class="avatar" id="profileAvatar">B</div>
+          <div>
+            <h3 id="profileName">Loading...</h3>
+            <p id="profileNumber">Student number: —</p>
+          </div>
+        </div>
+        <div class="info-grid">
+          <div class="info-item"><small>First Name</small><strong id="firstName">—</strong></div>
+          <div class="info-item"><small>Middle Name</small><strong id="middleName">—</strong></div>
+          <div class="info-item"><small>Last Name</small><strong id="lastName">—</strong></div>
+          <div class="info-item"><small>Student Number</small><strong id="profileStudentNumber">—</strong></div>
+          <div class="info-item"><small>Grade</small><strong id="profileGrade">—</strong></div>
+          <div class="info-item"><small>Student Status</small><strong id="profileStatus">—</strong></div>
+          <div class="info-item"><small>Registration Status</small><strong id="profileRegistration">—</strong></div>
+        </div>
+        <p class="muted">For corrections to your personal information, contact the school administration.</p>
+      </div>
+    </section>
+
+    <!-- ACADEMICS -->
+    <section id="academics" class="section-page">
+      <div class="panel">
+        <h2>My Academics</h2>
+        <div id="academicClassInfo" class="message">Loading class information...</div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results" class="section-page">
+      <div class="panel">
+        <h2>My Results</h2>
+        <p class="muted">Your subject marks and approved academic results.</p>
+        <div id="resultsMessage" class="message">Loading results...</div>
+        <div id="resultsTable" class="table-wrap"></div>
+      </div>
+      <div class="panel">
+        <h2>Annual Promotion Decision</h2>
+        <div class="final-result">
+          <span class="badge gold">Not published</span>
+          <strong>Awaiting final results</strong>
+          <p class="muted">The school will publish your annual PASS or DETAIN decision after final verification.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATTENDANCE -->
+    <section id="attendance" class="section-page">
+      <div class="panel">
+        <h2>My Attendance</h2>
+        <div class="message">Attendance records will appear here when the school's attendance feature is connected.</div>
+      </div>
+    </section>
+
+    <!-- TIMETABLE -->
+    <section id="timetable" class="section-page">
+      <div class="panel">
+        <h2>My Timetable</h2>
+        <div class="message">Your published class timetable will appear here when the administration publishes it.</div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="section-page">
+      <div class="panel">
+        <h2>Academic History</h2>
+        <div class="message">Your previous academic years, results and promotion records will appear here when the history feature is connected.</div>
+      </div>
+    </section>
+
+    <!-- PAYMENTS -->
+    <section id="payments" class="section-page">
+      <div class="panel">
+        <h2>My Payments</h2>
+        <div id="paymentsMessage" class="message">Loading payment information...</div>
+        <div id="paymentsTable" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section id="announcements" class="section-page">
+      <div class="panel">
+        <h2>School Announcements</h2>
+        <div class="message">School announcements will appear here when the announcement feature is connected.</div>
+      </div>
+    </section>
+
+  </main>
+</div>
 
 <footer>
-  Bulchana Student Management System · IT Department
+  Bulchana Student Management System · Prepared and Developed by the IT Department
 </footer>
 
 <script>
+let currentStudent = null;
+
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, character => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;",
-    '"': "&quot;", "'": "&#039;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#039;"
   })[character]);
 }
 
-function showError(id, message) {
+function setText(id,value) {
+  const element = document.getElementById(id);
+  if (element) element.textContent = value || "—";
+}
+
+function showPage(page,button) {
+  document.querySelectorAll(".section-page").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.querySelectorAll(".nav-btn").forEach(nav => {
+    nav.classList.remove("active");
+  });
+
+  const selected = document.getElementById(page);
+  if (selected) selected.classList.add("active");
+  if (button) button.classList.add("active");
+}
+
+function showMessage(id,message,type="") {
   const element = document.getElementById(id);
   element.textContent = message;
-  element.classList.add("error");
+  element.className = "message" + (type ? " " + type : "");
+}
+
+function displayStudent(student) {
+  const fullName = [
+    student.first_name,
+    student.middle_name,
+    student.last_name
+  ].filter(Boolean).join(" ");
+
+  const firstLetter = (student.first_name || "B").charAt(0).toUpperCase();
+
+  setText("welcomeName","Welcome, " + (student.first_name || "Student"));
+  setText("overviewName",fullName);
+  setText("profileName",fullName);
+
+  setText("studentNumber",student.student_number);
+  setText("overviewNumber","Student number: " + (student.student_number || "Not assigned"));
+  setText("profileNumber","Student number: " + (student.student_number || "Not assigned"));
+  setText("profileStudentNumber",student.student_number);
+
+  setText("grade",student.current_grade);
+  setText("overviewGrade",student.current_grade);
+  setText("profileGrade",student.current_grade);
+
+  setText("overviewStatus",student.student_status);
+  setText("profileStatus",student.student_status);
+  setText("registrationStatus",student.registration_status);
+  setText("profileRegistration",student.registration_status);
+
+  setText("firstName",student.first_name);
+  setText("middleName",student.middle_name);
+  setText("lastName",student.last_name);
+
+  setText("rollNumber","Not assigned");
+
+  document.getElementById("avatar").textContent = firstLetter;
+  document.getElementById("profileAvatar").textContent = firstLetter;
+
+  const registration = student.registration_status || "Not specified";
+  const statusText = "Your registration status is: " + registration + ".";
+
+  showMessage("registrationMessage",statusText);
+
+  const normalized = registration.toLowerCase();
+
+  if (/pending|rejected|denied|unverified/.test(normalized)) {
+    showMessage(
+      "registrationMessage",
+      statusText + " Your academic access may be restricted until the administration verifies your registration and payment.",
+      "warning"
+    );
+  }
+}
+
+async function loadClass(student) {
+  if (!student.class_id) {
+    showMessage("classInfo","You have not been assigned to a class yet.");
+    showMessage("academicClassInfo","You have not been assigned to a class yet.");
+    setText("section","Not assigned");
+    setText("overviewSection","Not assigned");
+    setText("overviewClass","Not assigned");
+    setText("overviewStream","Not assigned");
+    return;
+  }
+
+  const query = await supabaseClient
+    .from("classes")
+    .select("class_name,grade_level,section,academic_year,stream")
+    .eq("id",student.class_id)
+    .maybeSingle();
+
+  if (query.error) throw query.error;
+
+  const item = query.data;
+
+  if (!item) {
+    showMessage("academicClassInfo","Your class information is not available.");
+    return;
+  }
+
+  setText("section",item.section);
+  setText("overviewSection",item.section);
+  setText("overviewClass",item.class_name);
+  setText("overviewStream",item.stream || "Not applicable");
+  setText("overviewYear",item.academic_year || "Not specified");
+
+  setText("welcomeYear","Academic year: " + (item.academic_year || "Not specified"));
+
+  const html = `
+    <div class="info-grid">
+      <div class="info-item"><small>Class</small><strong>${escapeHTML(item.class_name)}</strong></div>
+      <div class="info-item"><small>Grade</small><strong>${escapeHTML(item.grade_level)}</strong></div>
+      <div class="info-item"><small>Section</small><strong>${escapeHTML(item.section)}</strong></div>
+      <div class="info-item"><small>Stream</small><strong>${escapeHTML(item.stream || "Not applicable")}</strong></div>
+      <div class="info-item"><small>Academic Year</small><strong>${escapeHTML(item.academic_year || "Not specified")}</strong></div>
+    </div>`;
+
+  document.getElementById("academicClassInfo").innerHTML = html;
+}
+
+async function loadResults(student) {
+  const query = await supabaseClient
+    .from("student_results")
+    .select("exam_type,semester,marks_obtained,maximum_marks,percentage,teacher_comment,subjects(subject_name)")
+    .eq("student_id",student.id)
+    .order("created_at",{ascending:false});
+
+  if (query.error) throw query.error;
+
+  const rows = query.data || [];
+
+  if (!rows.length) {
+    showMessage("resultsMessage","No results have been published yet.");
+    return;
+  }
+
+  showMessage("resultsMessage","Your available subject results are shown below.","success");
+
+  document.getElementById("resultsTable").innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Subject</th>
+          <th>Exam</th>
+          <th>Semester</th>
+          <th>Marks</th>
+          <th>Percentage</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(row => `
+          <tr>
+            <td>${escapeHTML(row.subjects?.subject_name || "Subject")}</td>
+            <td>${escapeHTML(row.exam_type)}</td>
+            <td>${escapeHTML(row.semester)}</td>
+            <td>${escapeHTML(row.marks_obtained)} / ${escapeHTML(row.maximum_marks)}</td>
+            <td>${row.percentage == null ? "—" : escapeHTML(row.percentage) + "%"}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>`;
+}
+
+async function loadPayments(student) {
+  const query = await supabaseClient
+    .from("payments")
+    .select("payment_type,amount,currency,payment_status,payment_date")
+    .eq("student_id",student.id)
+    .order("created_at",{ascending:false});
+
+  if (query.error) throw query.error;
+
+  const rows = query.data || [];
+
+  if (!rows.length) {
+    showMessage("paymentsMessage","No payment records are available.");
+    return;
+  }
+
+  showMessage("paymentsMessage","Your payment records are shown below.");
+
+  document.getElementById("paymentsTable").innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Payment Type</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(row => `
+          <tr>
+            <td>${escapeHTML(row.payment_type)}</td>
+            <td>${escapeHTML(row.amount)} ${escapeHTML(row.currency)}</td>
+            <td>${escapeHTML(row.payment_status)}</td>
+            <td>${escapeHTML(row.payment_date || "—")}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>`;
 }
 
 async function startStudentDashboard() {
@@ -99,143 +615,61 @@ async function startStudentDashboard() {
     if (!profile) return;
 
     if (profile.role !== "student" || !profile.student_id) {
-      showError("classInfo", "This page is only for approved student accounts.");
+      document.getElementById("accessMessage").style.display = "block";
+      showMessage("accessText","This page is only for student accounts.","error");
       return;
     }
 
-    const studentQuery = await supabaseClient
+    const query = await supabaseClient
       .from("students")
-      .select("id, student_number, first_name, middle_name, last_name, current_grade, student_status, registration_status, class_id")
-      .eq("id", profile.student_id)
+      .select("id,student_number,first_name,middle_name,last_name,current_grade,student_status,registration_status,class_id")
+      .eq("id",profile.student_id)
       .maybeSingle();
 
-    if (studentQuery.error) throw studentQuery.error;
-    const student = studentQuery.data;
+    if (query.error) throw query.error;
+
+    const student = query.data;
 
     if (!student) {
-      showError("classInfo", "Student record not found. Contact the administrator.");
+      document.getElementById("accessMessage").style.display = "block";
+      showMessage("accessText","Student record not found. Please contact the school administrator.","error");
       return;
     }
 
-    document.getElementById("studentName").textContent =
-      "Welcome, " + [student.first_name, student.middle_name, student.last_name]
-        .filter(Boolean).join(" ");
+    currentStudent = student;
+    displayStudent(student);
 
-    document.getElementById("studentNumber").textContent =
-      "Student number: " + (student.student_number || "Not assigned");
+    const registration = String(student.registration_status || "").toLowerCase();
+    const restricted = /pending|rejected|denied|unverified/.test(registration);
 
-    document.getElementById("grade").textContent =
-      student.current_grade || "Not assigned";
+    if (restricted) {
+      document.getElementById("accessMessage").style.display = "block";
+      showMessage(
+        "accessText",
+        "Your registration is awaiting verification. Please contact the school administration. Academic information is not available until your registration is approved.",
+        "warning"
+      );
 
-    document.getElementById("registrationStatus").textContent =
-      student.registration_status || "Pending";
-
-    document.getElementById("studentStatus").textContent =
-      student.student_status || "Not specified";
-
-    if (student.class_id) {
-      const classQuery = await supabaseClient
-        .from("classes")
-        .select("class_name, grade_level, section, academic_year")
-        .eq("id", student.class_id)
-        .maybeSingle();
-
-      if (classQuery.error) throw classQuery.error;
-
-      const item = classQuery.data;
-
-      document.getElementById("classInfo").innerHTML = item
-        ? `<strong>${escapeHTML(item.class_name)}</strong>
-           <p>Grade: ${escapeHTML(item.grade_level)}</p>
-           <p>Section: ${escapeHTML(item.section)}</p>
-           <p>Academic year: ${escapeHTML(item.academic_year)}</p>`
-        : "Your class information is not available yet.";
-    } else {
-      document.getElementById("classInfo").textContent =
-        "You have not been assigned to a class yet.";
+      document.getElementById("resultsMessage").textContent = "Available after registration approval.";
+      document.getElementById("paymentsMessage").textContent = "Your payment records are being handled by the administration.";
+      return;
     }
 
-    const resultsQuery = await supabaseClient
-      .from("student_results")
-      .select("exam_type, semester, marks_obtained, maximum_marks, percentage, teacher_comment, subjects(subject_name)")
-      .eq("student_id", student.id)
-      .order("created_at", { ascending: false });
-
-    if (resultsQuery.error) throw resultsQuery.error;
-
-    const resultRows = resultsQuery.data || [];
-    const resultsElement = document.getElementById("results");
-
-    if (!resultRows.length) {
-      resultsElement.textContent = "No results have been published yet.";
-    } else {
-      resultsElement.className = "table-wrap";
-      resultsElement.innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Subject</th>
-              <th>Exam</th>
-              <th>Semester</th>
-              <th>Marks</th>
-              <th>Percentage</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${resultRows.map(r => `
-              <tr>
-                <td>${escapeHTML(r.subjects?.subject_name || "Subject")}</td>
-                <td>${escapeHTML(r.exam_type)}</td>
-                <td>${escapeHTML(r.semester)}</td>
-                <td>${escapeHTML(r.marks_obtained)} / ${escapeHTML(r.maximum_marks)}</td>
-                <td>${r.percentage == null ? "—" : escapeHTML(r.percentage) + "%"}</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>`;
-    }
-
-    const paymentsQuery = await supabaseClient
-      .from("payments")
-      .select("payment_type, amount, currency, payment_status, payment_date")
-      .eq("student_id", student.id)
-      .order("created_at", { ascending: false });
-
-    if (paymentsQuery.error) throw paymentsQuery.error;
-
-    const paymentRows = paymentsQuery.data || [];
-    const paymentElement = document.getElementById("payments");
-
-    if (!paymentRows.length) {
-      paymentElement.textContent = "No payment records are available.";
-    } else {
-      paymentElement.className = "table-wrap";
-      paymentElement.innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Type</th>
-              <th>Amount</th>
-              <th>Status</th>
-              <th>Date</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${paymentRows.map(p => `
-              <tr>
-                <td>${escapeHTML(p.payment_type)}</td>
-                <td>${escapeHTML(p.amount)} ${escapeHTML(p.currency)}</td>
-                <td>${escapeHTML(p.payment_status)}</td>
-                <td>${escapeHTML(p.payment_date || "—")}</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>`;
-    }
+    await Promise.all([
+      loadClass(student),
+      loadResults(student),
+      loadPayments(student)
+    ]);
 
   } catch (error) {
-    console.error(error);
-    showError("classInfo", "Unable to load dashboard: " + error.message);
+    console.error("Student dashboard error:",error);
+
+    document.getElementById("accessMessage").style.display = "block";
+    showMessage(
+      "accessText",
+      "Unable to load your dashboard: " + (error.message || "Unknown error"),
+      "error"
+    );
   }
 }
 
