@@ -180,6 +180,9 @@ const form = document.getElementById("teacherForm");
 const message = document.getElementById("message");
 const submitButton = document.getElementById("submitButton");
 
+const PRODUCTION_REDIRECT =
+  "https://bulchanaschoolcyberlab.github.io/Bulchana-Student-Management-System/teacher/register.html";
+
 function showMessage(text,type){
   message.textContent = text;
   message.className = type;
@@ -204,7 +207,6 @@ async function finishTeacherRegistration(user){
     throw new Error(profileError.message);
   }
 
-  // Account already registered successfully.
   if(profile && profile.role === "teacher"){
 
     showMessage(
@@ -219,14 +221,12 @@ async function finishTeacherRegistration(user){
     return;
   }
 
-  // Prevent accidental attempts to register an unrelated account.
   if(!details.teacher_invitation_code){
     throw new Error(
       "Teacher invitation details were not found. Please start registration using your invitation code."
     );
   }
 
-  // Make sure all required information was saved during signup.
   if(
     !details.teacher_first_name ||
     !details.teacher_last_name ||
@@ -279,7 +279,6 @@ async function finishTeacherRegistration(user){
 }
 
 
-// FIX: Only process a session if it contains teacher invitation metadata.
 async function checkConfirmationReturn(){
 
   const {
@@ -298,7 +297,6 @@ async function checkConfirmationReturn(){
 
   const details = session.user.user_metadata || {};
 
-  // An existing admin/student session is not a teacher confirmation.
   if(!details.teacher_invitation_code){
     return;
   }
@@ -306,6 +304,7 @@ async function checkConfirmationReturn(){
   form.style.display = "none";
 
   try{
+
     await finishTeacherRegistration(session.user);
 
   }catch(err){
@@ -345,12 +344,14 @@ form.addEventListener("submit",async function(event){
     return;
   }
 
+  if(!db){
+    showMessage("Supabase did not load. Please refresh the page.","error");
+    return;
+  }
+
   setLoading(true,"Creating account...");
 
   try{
-
-    const redirectUrl =
-      window.location.origin + window.location.pathname;
 
     const {data,error} = await db.auth.signUp({
 
@@ -358,7 +359,7 @@ form.addEventListener("submit",async function(event){
       password:password,
 
       options:{
-        emailRedirectTo:redirectUrl,
+        emailRedirectTo:PRODUCTION_REDIRECT,
 
         data:{
           teacher_first_name:firstName,
