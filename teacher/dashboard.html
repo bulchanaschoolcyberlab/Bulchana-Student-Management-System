@@ -4,146 +4,224 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Teacher Portal | Bulchana SMS</title>
+<meta name="theme-color" content="#102747">
+<title>Teacher Portal | Bulchana School</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../js/supabase.js"></script>
 <script src="../js/auth.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
   --navy:#102747;
   --blue:#1765c1;
   --gold:#e5ad42;
-  --bg:#f4f6fa;
+  --bg:#f4f7fb;
   --text:#172033;
   --muted:#718096;
   --border:#e5eaf1;
+  --green:#15803d;
+  --red:#b91c1c;
 }
-* { box-sizing:border-box; }
+* {box-sizing:border-box}
 body {
   margin:0;
-  font-family:Arial,sans-serif;
+  font-family:'DM Sans',Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
 }
 header {
   background:var(--navy);
   color:white;
-  padding:18px 5%;
+  padding:16px 5%;
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:12px;
 }
-.brand { font-size:19px;font-weight:bold; }
-.brand span { color:var(--gold); }
-button {
+.brand {font-size:19px;font-weight:800;letter-spacing:.4px}
+.brand span {color:var(--gold)}
+.header-right {display:flex;align-items:center;gap:12px}
+.logout {
+  background:white;
+  color:var(--navy);
   border:0;
-  border-radius:8px;
-  padding:12px 17px;
-  font-weight:bold;
+  border-radius:9px;
+  padding:11px 16px;
+  font-weight:700;
   cursor:pointer;
 }
-.logout { background:white;color:var(--navy); }
-main { max-width:1150px;margin:30px auto;padding:0 18px; }
+main {max-width:1150px;margin:28px auto;padding:0 18px}
 .welcome {
   background:linear-gradient(120deg,#102747,#1765c1);
   color:white;
-  padding:28px;
-  border-radius:15px;
+  padding:30px;
+  border-radius:18px;
   margin-bottom:22px;
+  position:relative;
+  overflow:hidden;
 }
-.welcome h1 { margin:0 0 8px; }
-.welcome p { margin:0;color:#dbeafe; }
+.welcome h1 {margin:0 0 8px;font-size:28px}
+.welcome p {margin:0;color:#dbeafe}
+.welcome small {display:block;margin-top:15px;color:#dbeafe}
 .stats {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
   gap:15px;
   margin-bottom:22px;
 }
 .stat,.panel {
   background:white;
   padding:22px;
-  border-radius:13px;
+  border-radius:15px;
   box-shadow:0 3px 15px #1027470a;
+  border:1px solid #edf0f5;
 }
-.stat span { color:var(--muted); }
+.stat span {color:var(--muted);font-size:13px;font-weight:600}
 .stat strong {
   display:block;
   font-size:30px;
   color:var(--navy);
-  margin-top:10px;
+  margin-top:9px;
 }
-.panel { margin-bottom:22px; }
-.panel h2 { margin-top:0;color:var(--navy); }
-.grid {
+.stat small {color:var(--muted)}
+.panel {margin-bottom:22px}
+.panel h2 {margin:0 0 8px;color:var(--navy);font-size:20px}
+.panel-intro {color:var(--muted);font-size:14px;line-height:1.6}
+.subject-card {
+  background:#eff6ff;
+  border:1px solid #dbeafe;
+  border-radius:12px;
+  padding:17px;
+  margin-top:15px;
+}
+.subject-card strong {font-size:20px;color:var(--navy)}
+.subject-card small {display:block;color:var(--muted);margin-top:5px}
+.class-grid {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:16px;
+  gap:13px;
+  margin-top:15px;
 }
+.class-item {
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+  background:#fff;
+}
+.class-item h3 {margin:0 0 9px;color:var(--navy)}
+.class-item p {margin:6px 0;font-size:14px}
+.muted {color:var(--muted)}
 label {
   display:block;
-  font-weight:bold;
-  margin:14px 0 7px;
+  font-weight:700;
+  margin:15px 0 7px;
   font-size:14px;
 }
 input,select {
   width:100%;
   padding:13px;
   border:1px solid var(--border);
-  border-radius:8px;
+  border-radius:9px;
   background:white;
   font-size:15px;
+  font-family:inherit;
+  color:var(--text);
 }
+input:focus,select:focus {
+  outline:2px solid #bfdbfe;
+  border-color:var(--blue);
+}
+button {font-family:inherit}
 .primary {
   background:var(--blue);
   color:white;
-  margin-top:18px;
-  width:100%;
+  border:0;
+  border-radius:9px;
+  padding:13px 18px;
+  font-weight:700;
+  cursor:pointer;
 }
-.primary:disabled { opacity:.6;cursor:not-allowed; }
+.primary:hover {background:#1255a5}
+.primary:disabled {opacity:.55;cursor:not-allowed}
+.secondary {
+  background:#eff6ff;
+  color:var(--blue);
+  border:1px solid #bfdbfe;
+  border-radius:9px;
+  padding:11px 15px;
+  font-weight:700;
+  cursor:pointer;
+}
 .message {
   padding:13px;
-  border-radius:8px;
+  border-radius:9px;
   margin-top:14px;
   background:#eff6ff;
   color:#174b85;
   white-space:pre-wrap;
+  font-size:14px;
+  line-height:1.5;
 }
-.error { background:#fee2e2;color:#991b1b; }
-.success { background:#dcfce7;color:#166534; }
-.class-item {
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:15px;
-  margin-top:12px;
+.error {background:#fee2e2;color:#991b1b}
+.success {background:#dcfce7;color:#166534}
+.warning {background:#fff7ed;color:#9a3412}
+.hidden {display:none!important}
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 15px;
 }
-.class-item h3 { margin:0 0 8px;color:var(--navy); }
-.muted { color:var(--muted); }
+.table-wrap {overflow-x:auto;margin-top:15px}
 table {
   width:100%;
   border-collapse:collapse;
-  margin-top:15px;
-  font-size:14px;
+  min-width:700px;
+  font-size:13px;
 }
 th,td {
   padding:11px;
   text-align:left;
   border-bottom:1px solid var(--border);
 }
-th { background:#f1f5f9;color:var(--navy); }
-.table-wrap { overflow-x:auto; }
+th {background:#f1f5f9;color:var(--navy)}
+td input {
+  min-width:100px;
+  padding:9px;
+  font-size:13px;
+}
+.review-yes {color:var(--red);font-weight:700}
+.review-no {color:var(--green);font-weight:700}
+.review-tools {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+.empty-state {
+  padding:20px;
+  border:1px dashed #cbd5e1;
+  border-radius:12px;
+  color:var(--muted);
+  line-height:1.6;
+  margin-top:12px;
+}
 footer {
   text-align:center;
   color:var(--muted);
-  padding:25px;
+  padding:28px 15px;
+  font-size:13px;
 }
 @media(max-width:600px) {
-  header { padding:15px; }
-  .brand { font-size:16px; }
-  .welcome { padding:22px; }
-  .panel { padding:17px; }
+  header {padding:14px}
+  .brand {font-size:15px}
+  .welcome {padding:23px}
+  .welcome h1 {font-size:23px}
+  .panel,.stat {padding:17px}
+  .form-grid {grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -151,8 +229,11 @@ footer {
 <body>
 
 <header>
-  <div class="brand">BULCHANA <span>SMS</span> | TEACHER</div>
-  <button class="logout" onclick="logout()">Log out</button>
+  <div class="brand">BULCHANA <span>SMS</span></div>
+  <div class="header-right">
+    <span style="font-size:13px;color:#dbeafe">Teacher Portal</span>
+    <button class="logout" onclick="logout()">Log out</button>
+  </div>
 </header>
 
 <main>
@@ -160,38 +241,56 @@ footer {
 <section class="welcome">
   <h1>Teacher Dashboard</h1>
   <p id="teacherName">Loading your account...</p>
+  <small>Manage your classes, upload marksheets and review student marks.</small>
 </section>
 
 <section class="stats">
   <div class="stat">
-    <span>Assigned Classes</span>
+    <span>MY ASSIGNED CLASSES</span>
     <strong id="classCount">—</strong>
+    <small>Your assigned classes</small>
   </div>
+
   <div class="stat">
-    <span>Students in Your Classes</span>
+    <span>STUDENTS IN MY CLASSES</span>
     <strong id="studentCount">—</strong>
+    <small>Students in assigned classes</small>
   </div>
+
   <div class="stat">
-    <span>Assigned Subjects</span>
+    <span>MY SUBJECT</span>
     <strong id="subjectCount">—</strong>
+    <small>One subject assigned by Admin</small>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>My Teaching Assignment</h2>
+  <p class="panel-intro">
+    Your subject and classes are assigned and managed by the school administrator.
+  </p>
+  <div id="subjectCard" class="subject-card">
+    <span class="muted">Loading your subject...</span>
   </div>
 </section>
 
 <section class="panel">
   <h2>My Assigned Classes</h2>
+  <p class="panel-intro">
+    These are the classes assigned to you by the administrator.
+  </p>
   <div id="classList" class="muted">Loading classes...</div>
 </section>
 
 <section class="panel">
-  <h2>📄 Upload Mark Sheet</h2>
-  <p class="muted">
-    Upload your completed subject mark sheet. Gemini AI will read the
-    document and prepare marks for your review.
+  <h2>Upload Student Mark Sheet</h2>
+  <p class="panel-intro">
+    Upload your completed marksheet. Gemini AI will read the document and prepare
+    student marks for you to check and correct.
   </p>
 
   <form id="uploadForm">
-
-    <label for="assignment">Assigned class and subject</label>
+    <label for="assignment">Choose your assigned class</label>
     <select id="assignment" required>
       <option value="">Loading assignments...</option>
     </select>
@@ -202,7 +301,7 @@ footer {
       <option value="Semester 2">Semester 2</option>
     </select>
 
-    <label for="markFile">Choose mark sheet</label>
+    <label for="markFile">Choose mark sheet file</label>
     <input
       type="file"
       id="markFile"
@@ -210,8 +309,8 @@ footer {
       required
     >
 
-    <p class="muted">
-      Supported files: PDF, JPG, PNG and WEBP. Maximum size: 10 MB.
+    <p class="muted" style="font-size:13px">
+      Supported formats: PDF, JPG, PNG and WEBP. Maximum file size: 10 MB.
     </p>
 
     <button type="submit" class="primary" id="uploadButton">
@@ -222,14 +321,19 @@ footer {
   </form>
 </section>
 
-<section class="panel" id="resultsPanel" hidden>
-  <h2>AI Extraction Preview</h2>
-  <p class="muted">
-    Check the extracted information carefully. These marks are not yet
-    official student results.
+<section class="panel hidden" id="resultsPanel">
+  <h2>AI Extraction Review</h2>
+  <p class="panel-intro">
+    Gemini has extracted the information below. Check every student and correct
+    any mistakes before these marks are submitted for approval.
   </p>
 
   <div id="warnings"></div>
+
+  <div class="message warning">
+    These are extracted marks, not official student results.
+    Do not assume an unclear mark is correct.
+  </div>
 
   <div class="table-wrap">
     <table>
@@ -245,6 +349,18 @@ footer {
       <tbody id="resultsBody"></tbody>
     </table>
   </div>
+
+  <div class="review-tools">
+    <button type="button" class="secondary" onclick="downloadReviewCSV()">
+      Download reviewed marks (CSV)
+    </button>
+  </div>
+
+  <div class="message warning">
+    <strong>Submission workflow not connected yet.</strong>
+    Your edited preview is currently available on this page and can be downloaded
+    as a CSV file. It has not been saved as official results or submitted to Admin.
+  </div>
 </section>
 
 </main>
@@ -257,6 +373,8 @@ footer {
 <script>
 let teacherProfile = null;
 let teacherAssignments = [];
+let extractedStudents = [];
+let currentExtraction = null;
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -280,6 +398,11 @@ function subjectName(subject) {
     subject?.name ||
     subject?.subject_code ||
     ("Subject #" + subject?.id);
+}
+
+function showDashboardError(message) {
+  document.getElementById("classList").innerHTML =
+    '<div class="message error">' + escapeHTML(message) + '</div>';
 }
 
 async function startTeacherDashboard() {
@@ -335,14 +458,46 @@ async function startTeacherDashboard() {
     )];
 
     document.getElementById("classCount").textContent = classIds.length;
-    document.getElementById("subjectCount").textContent = subjectIds.length;
+    document.getElementById("subjectCount").textContent =
+      subjectIds.length;
 
-    if (!classIds.length) {
+    if (subjectIds.length > 1) {
+      document.getElementById("subjectCard").innerHTML =
+        '<strong>Assignment needs correction</strong>' +
+        '<small>Your account currently has more than one subject assigned. ' +
+        'Please contact the administrator.</small>';
+
+      document.getElementById("assignment").innerHTML =
+        '<option value="">Multiple subjects found — contact Admin</option>';
+
+      document.getElementById("studentCount").textContent = "—";
+
+      classList.innerHTML =
+        '<div class="message error">Your account has more than one assigned subject. ' +
+        'The school rule is one subject per teacher. Please ask Admin to correct your assignments.</div>';
+
+      document.getElementById("uploadButton").disabled = true;
+      return;
+    }
+
+    if (!classIds.length || !subjectIds.length) {
       document.getElementById("studentCount").textContent = "0";
-      classList.textContent =
-        "No classes assigned yet. Contact your administrator.";
+
+      document.getElementById("subjectCard").innerHTML =
+        '<strong>Waiting for Admin Assignment</strong>' +
+        '<small>Your administrator has not assigned a subject and classes yet.</small>';
+
+      classList.innerHTML =
+        '<div class="empty-state">' +
+        '<strong>No teaching assignments yet.</strong><br>' +
+        'Your teacher account is ready, but you need an assigned subject and classes. ' +
+        'Please contact your administrator.' +
+        '</div>';
+
       document.getElementById("assignment").innerHTML =
         '<option value="">No assignments available</option>';
+
+      document.getElementById("uploadButton").disabled = true;
       return;
     }
 
@@ -350,10 +505,13 @@ async function startTeacherDashboard() {
       await Promise.all([
         supabaseClient.from("classes")
           .select("*").in("id", classIds),
+
         supabaseClient.from("subjects")
           .select("*").in("id", subjectIds),
+
         supabaseClient.from("students")
           .select("id,class_id").in("class_id", classIds),
+
         supabaseClient.from("academic_years")
           .select("*")
       ]);
@@ -371,37 +529,69 @@ async function startTeacherDashboard() {
     document.getElementById("studentCount").textContent =
       students.length;
 
-    classList.innerHTML = classes.map(item => {
+    const assignedSubject = subjects.find(
+      s => String(s.id) === String(subjectIds[0])
+    );
+
+    document.getElementById("subjectCard").innerHTML =
+      '<strong>' +
+      escapeHTML(assignedSubject
+        ? subjectName(assignedSubject)
+        : "Assigned subject") +
+      '</strong>' +
+      '<small>This is your assigned subject. Contact Admin if it needs to be changed.</small>';
+
+    classList.innerHTML = "";
+    const classGrid = document.createElement("div");
+    classGrid.className = "class-grid";
+
+    classes.forEach(item => {
       const count = students.filter(
         s => String(s.class_id) === String(item.id)
       ).length;
 
-      const subjectCount = teacherAssignments.filter(
-        a => String(a.class_id) === String(item.id)
-      ).length;
+      const card = document.createElement("div");
+      card.className = "class-item";
 
-      return `
-        <div class="class-item">
-          <h3>${escapeHTML(item.class_name)}</h3>
-          <p class="muted">
-            Grade: ${escapeHTML(item.grade_level || "—")}
-            · Section: ${escapeHTML(item.section || "—")}
-          </p>
-          <p>Students: ${count}</p>
-          <p>Assigned subject records: ${subjectCount}</p>
-        </div>
-      `;
-    }).join("");
+      const heading = document.createElement("h3");
+      heading.textContent = item.class_name || "Class";
+
+      const details = document.createElement("p");
+      details.className = "muted";
+      details.textContent =
+        "Grade: " + (item.grade_level || "—") +
+        " | Section: " + (item.section || "—");
+
+      const studentInfo = document.createElement("p");
+      studentInfo.textContent = "Students: " + count;
+
+      const subjectInfo = document.createElement("p");
+      subjectInfo.textContent =
+        "Subject: " + (assignedSubject
+          ? subjectName(assignedSubject)
+          : "Assigned subject");
+
+      card.append(heading, details, studentInfo, subjectInfo);
+      classGrid.appendChild(card);
+    });
+
+    classList.appendChild(classGrid);
 
     const assignmentSelect = document.getElementById("assignment");
     assignmentSelect.innerHTML =
-      '<option value="">Choose your class and subject</option>';
+      '<option value="">Choose your class</option>';
 
     teacherAssignments.forEach((a, index) => {
-      const cls = classes.find(c => String(c.id) === String(a.class_id));
-      const sub = subjects.find(s => String(s.id) === String(a.subject_id));
-      const year = years.find(y =>
-        String(y.id) === String(a.academic_year_id)
+      const cls = classes.find(
+        c => String(c.id) === String(a.class_id)
+      );
+
+      const sub = subjects.find(
+        s => String(s.id) === String(a.subject_id)
+      );
+
+      const year = years.find(
+        y => String(y.id) === String(a.academic_year_id)
       );
 
       if (!cls || !sub || !a.academic_year_id) return;
@@ -409,7 +599,7 @@ async function startTeacherDashboard() {
       const option = document.createElement("option");
       option.value = String(index);
       option.textContent =
-        cls.class_name + " | " + subjectName(sub) +
+        (cls.class_name || "Class") +
         " | " + (year?.year_name || "Academic year");
 
       assignmentSelect.appendChild(option);
@@ -417,12 +607,13 @@ async function startTeacherDashboard() {
 
     if (assignmentSelect.options.length === 1) {
       assignmentSelect.innerHTML =
-        '<option value="">No complete class/subject/year assignments found</option>';
+        '<option value="">No complete class/year assignments found</option>';
+      document.getElementById("uploadButton").disabled = true;
     }
 
   } catch (error) {
     console.error(error);
-    classList.textContent = "Dashboard error: " + error.message;
+    showDashboardError("Dashboard error: " + error.message);
   }
 }
 
@@ -435,14 +626,14 @@ document.getElementById("uploadForm").addEventListener(
     button.disabled = true;
     button.textContent = "Processing...";
 
-    document.getElementById("resultsPanel").hidden = true;
+    document.getElementById("resultsPanel").classList.add("hidden");
 
     try {
       const selectedIndex =
         document.getElementById("assignment").value;
 
       if (selectedIndex === "") {
-        throw new Error("Choose an assigned class and subject.");
+        throw new Error("Choose one of your assigned classes.");
       }
 
       const assignment = teacherAssignments[Number(selectedIndex)];
@@ -486,6 +677,7 @@ document.getElementById("uploadForm").addEventListener(
       showMessage("Uploading your mark sheet...");
 
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
       const filePath =
         session.user.id + "/" + Date.now() + "_" + safeName;
 
@@ -523,20 +715,24 @@ document.getElementById("uploadForm").addEventListener(
           }
         );
 
-      if (extractionError) {
-        throw extractionError;
-      }
+      if (extractionError) throw extractionError;
 
-      if (!extraction?.success || !Array.isArray(extraction.students)) {
+      if (
+        !extraction?.success ||
+        !Array.isArray(extraction.students)
+      ) {
         throw new Error(
-          extraction?.error || "AI extraction did not return valid results."
+          extraction?.error ||
+          "AI extraction did not return valid results."
         );
       }
+
+      currentExtraction = extraction;
 
       displayResults(extraction);
 
       showMessage(
-        "Extraction completed! Please review every row before using these marks.",
+        "Extraction completed! Review and correct the marks below.",
         "success"
       );
 
@@ -556,40 +752,136 @@ function displayResults(extraction) {
   const warnings = document.getElementById("warnings");
 
   body.innerHTML = "";
+  warnings.innerHTML = "";
 
-  extraction.students.forEach(student => {
+  extractedStudents = (extraction.students || []).map(student => ({
+    student_number: student.student_number ?? "",
+    full_name: student.full_name ?? "",
+    marks_obtained: student.marks_obtained ?? "",
+    confidence: student.confidence ?? null,
+    needs_review: Boolean(student.needs_review)
+  }));
+
+  extractedStudents.forEach((student, index) => {
     const row = document.createElement("tr");
 
-    const values = [
-      student.student_number ?? "Not read",
-      student.full_name ?? "Not read",
-      student.marks_obtained ?? "Unclear",
+    const numberCell = document.createElement("td");
+    const numberInput = document.createElement("input");
+    numberInput.value = student.student_number;
+    numberInput.placeholder = "Student number";
+    numberInput.addEventListener("input", () => {
+      extractedStudents[index].student_number = numberInput.value;
+    });
+    numberCell.appendChild(numberInput);
+
+    const nameCell = document.createElement("td");
+    const nameInput = document.createElement("input");
+    nameInput.value = student.full_name;
+    nameInput.placeholder = "Student name";
+    nameInput.addEventListener("input", () => {
+      extractedStudents[index].full_name = nameInput.value;
+    });
+    nameCell.appendChild(nameInput);
+
+    const marksCell = document.createElement("td");
+    const marksInput = document.createElement("input");
+    marksInput.type = "number";
+    marksInput.min = "0";
+    marksInput.max = "100";
+    marksInput.step = "0.01";
+    marksInput.value = student.marks_obtained;
+    marksInput.placeholder = "0–100";
+    marksInput.addEventListener("input", () => {
+      extractedStudents[index].marks_obtained = marksInput.value;
+      extractedStudents[index].needs_review = true;
+      reviewCell.textContent = "Edited — review";
+      reviewCell.className = "review-yes";
+    });
+    marksCell.appendChild(marksInput);
+
+    const confidenceCell = document.createElement("td");
+    confidenceCell.textContent =
       student.confidence == null
         ? "Unknown"
-        : student.confidence + "%",
-      student.needs_review ? "Needs review" : "Check carefully"
-    ];
+        : student.confidence + "%";
 
-    values.forEach(value => {
-      const cell = document.createElement("td");
-      cell.textContent = String(value);
-      row.appendChild(cell);
-    });
+    const reviewCell = document.createElement("td");
+    reviewCell.textContent =
+      student.needs_review ? "Needs review" : "Check carefully";
+    reviewCell.className =
+      student.needs_review ? "review-yes" : "review-no";
+
+    row.append(
+      numberCell,
+      nameCell,
+      marksCell,
+      confidenceCell,
+      reviewCell
+    );
 
     body.appendChild(row);
   });
 
-  warnings.innerHTML = "";
-
   (extraction.warnings || []).forEach(warning => {
     const item = document.createElement("div");
-    item.className = "message error";
+    item.className = "message warning";
     item.textContent = warning;
     warnings.appendChild(item);
   });
 
-  panel.hidden = false;
-  panel.scrollIntoView({ behavior:"smooth" });
+  if (!extractedStudents.length) {
+    warnings.innerHTML =
+      '<div class="message error">No student records were extracted. Check the file and try again.</div>';
+  }
+
+  panel.classList.remove("hidden");
+  panel.scrollIntoView({behavior:"smooth"});
+}
+
+function downloadReviewCSV() {
+  if (!extractedStudents.length) {
+    alert("There are no extracted marks to download.");
+    return;
+  }
+
+  const headers = [
+    "Student Number",
+    "Student Name",
+    "Marks",
+    "Confidence",
+    "Needs Review"
+  ];
+
+  const rows = extractedStudents.map(student => [
+    student.student_number,
+    student.full_name,
+    student.marks_obtained,
+    student.confidence ?? "",
+    student.needs_review ? "Yes" : "No"
+  ]);
+
+  const escapeCSV = value =>
+    '"' + String(value ?? "").replace(/"/g, '""') + '"';
+
+  const csv = [
+    headers,
+    ...rows
+  ].map(row => row.map(escapeCSV).join(",")).join("\r\n");
+
+  const blob = new Blob(["\uFEFF" + csv], {
+    type:"text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "bulchana-reviewed-marks.csv";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
 }
 
 startTeacherDashboard();
