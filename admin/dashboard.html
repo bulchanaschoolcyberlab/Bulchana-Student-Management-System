@@ -67,6 +67,8 @@ label{font-size:13px;font-weight:bold;display:block}
 .class-option input{width:auto;margin:0}
 .subheading{font-size:15px;margin:22px 0 10px}
 .small-note{font-size:12px;color:#718096;line-height:1.5}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap}
+.subject-form{max-width:750px}
 @media(max-width:750px){
  .layout{display:block}
  nav{width:100%;display:flex;overflow-x:auto;gap:5px;border-right:0;border-bottom:1px solid #ddd}
@@ -90,7 +92,6 @@ label{font-size:13px;font-weight:bold;display:block}
 </header>
 
 <div class="layout">
-
 <nav>
   <button class="active" data-section="overview">📊 Overview</button>
   <button data-section="students">🎓 Students</button>
@@ -114,7 +115,6 @@ label{font-size:13px;font-weight:bold;display:block}
 <div id="message" class="message"></div>
 
 <!-- OVERVIEW -->
-
 <section id="overview" class="section active">
   <div class="stats">
     <div class="stat"><small>Total Students</small><strong id="studentCount">—</strong></div>
@@ -132,7 +132,6 @@ label{font-size:13px;font-weight:bold;display:block}
 </section>
 
 <!-- STUDENTS -->
-
 <section id="students" class="section">
   <div class="panel">
     <h2>Student Records</h2>
@@ -148,13 +147,10 @@ label{font-size:13px;font-weight:bold;display:block}
 </section>
 
 <!-- TEACHERS -->
-
 <section id="teachers" class="section">
-
   <div class="panel">
     <h2>Teacher Records</h2>
     <p class="muted">View registered teachers and manage their profile information.</p>
-
     <div class="table-wrap">
       <table>
         <thead><tr>
@@ -169,50 +165,28 @@ label{font-size:13px;font-weight:bold;display:block}
   <div class="panel">
     <h2>Edit Teacher Profile</h2>
     <p class="small-note">This updates the teacher's school profile. It does not change their login email or password.</p>
-
     <form id="teacherForm">
       <label>Select Teacher</label>
       <select id="editTeacherSelect" required>
         <option value="">Select a teacher</option>
       </select>
-
       <div class="form-grid">
-        <div>
-          <label>First Name</label>
-          <input id="editFirstName" required>
-        </div>
-        <div>
-          <label>Middle Name</label>
-          <input id="editMiddleName">
-        </div>
-        <div>
-          <label>Last Name</label>
-          <input id="editLastName" required>
-        </div>
-        <div>
-          <label>Teacher Status</label>
-          <input id="editTeacherStatus" placeholder="Existing status">
-        </div>
-        <div>
-          <label>Profile Specialization</label>
-          <input id="editSpecialization" placeholder="Profile information">
-        </div>
+        <div><label>First Name</label><input id="editFirstName" required></div>
+        <div><label>Middle Name</label><input id="editMiddleName"></div>
+        <div><label>Last Name</label><input id="editLastName" required></div>
+        <div><label>Teacher Status</label><input id="editTeacherStatus" placeholder="Existing status"></div>
+        <div><label>Profile Specialization</label><input id="editSpecialization" placeholder="Profile information"></div>
       </div>
-
       <button class="primary" id="saveTeacherButton" type="submit">Save Teacher Profile</button>
       <div id="teacherEditMessage" class="message"></div>
     </form>
   </div>
-
 </section>
 
 <!-- TEACHER ASSIGNMENTS -->
-
 <section id="assignments" class="section">
-
   <div class="panel">
     <h2>Teacher Subject & Class Assignment</h2>
-
     <div class="settings-note">
       Each teacher must have exactly one assigned subject per academic year.
       A teacher can teach that same subject in multiple classes.
@@ -220,7 +194,6 @@ label{font-size:13px;font-weight:bold;display:block}
     </div>
 
     <form id="assignmentForm">
-
       <label>Select Teacher</label>
       <select id="assignmentTeacher" required>
         <option value="">Choose a teacher</option>
@@ -237,16 +210,12 @@ label{font-size:13px;font-weight:bold;display:block}
       </select>
 
       <h3 class="subheading">Select Classes</h3>
-      <p class="small-note">Select every class this teacher will teach for the selected academic year.</p>
-
+      <p class="small-note">Only classes matching the selected subject's grade and stream will be shown.</p>
       <div id="classCheckboxes" class="check-list">
         <p class="muted">Loading classes...</p>
       </div>
 
-      <button class="primary" id="saveAssignmentButton" type="submit">
-        Save Teacher Assignments
-      </button>
-
+      <button class="primary" id="saveAssignmentButton" type="submit">Save Teacher Assignments</button>
       <div id="assignmentMessage" class="message"></div>
     </form>
   </div>
@@ -258,24 +227,15 @@ label{font-size:13px;font-weight:bold;display:block}
       Select a teacher and academic year.
     </div>
   </div>
-
 </section>
 
 <!-- TEACHER CODES -->
-
 <section id="teacherCodes" class="section">
   <div class="panel">
     <h2>Teacher Registration Codes</h2>
     <p class="muted">Generate a secure invitation code for a teacher.</p>
-
-    <div class="settings-note">
-      Each invitation code is valid for 7 days and can only be redeemed once.
-      Share it privately with the intended teacher.
-    </div>
-
-    <button class="primary" id="generateCodeButton" onclick="generateTeacherCode()">
-      🔑 Generate Invitation Code
-    </button>
+    <div class="settings-note">Each invitation code is valid for 7 days and can only be redeemed once. Share it privately with the intended teacher.</div>
+    <button class="primary" id="generateCodeButton" onclick="generateTeacherCode()">🔑 Generate Invitation Code</button>
 
     <div id="codeResult" style="display:none">
       <div class="code-display">
@@ -286,11 +246,8 @@ label{font-size:13px;font-weight:bold;display:block}
           <button class="secondary" onclick="hideGeneratedCode()">Hide Code</button>
         </div>
       </div>
-      <div class="code-warning">
-        Copy and share this code privately. It expires after 7 days and can only be used once.
-      </div>
+      <div class="code-warning">Copy and share this code privately. It expires after 7 days and can only be used once.</div>
     </div>
-
     <div id="codeMessage" class="message"></div>
   </div>
 
@@ -303,14 +260,11 @@ label{font-size:13px;font-weight:bold;display:block}
       4. Teacher confirms their email.<br><br>
       5. Admin assigns the teacher's subject and classes.
     </p>
-    <button class="secondary" onclick="window.open('../teacher/register.html','_blank')">
-      Open Teacher Registration Page
-    </button>
+    <button class="secondary" onclick="window.open('../teacher/register.html','_blank')">Open Teacher Registration Page</button>
   </div>
 </section>
 
 <!-- PAYMENTS -->
-
 <section id="payments" class="section">
   <div class="panel">
     <h2>Student Registration Payments</h2>
@@ -318,8 +272,7 @@ label{font-size:13px;font-weight:bold;display:block}
     <div class="table-wrap">
       <table>
         <thead><tr>
-          <th>Student</th><th>Depositor</th><th>Amount</th>
-          <th>Date</th><th>Status</th><th>Action</th>
+          <th>Student</th><th>Depositor</th><th>Amount</th><th>Date</th><th>Status</th><th>Action</th>
         </tr></thead>
         <tbody id="paymentsTable"><tr><td colspan="6">Loading...</td></tr></tbody>
       </table>
@@ -328,7 +281,6 @@ label{font-size:13px;font-weight:bold;display:block}
 </section>
 
 <!-- CLASSES -->
-
 <section id="classes" class="section">
   <div class="panel">
     <h2>School Classes</h2>
@@ -343,24 +295,100 @@ label{font-size:13px;font-weight:bold;display:block}
   </div>
 </section>
 
-<!-- SUBJECTS -->
-
+<!-- SUBJECT MANAGEMENT -->
 <section id="subjects" class="section">
+
   <div class="panel">
-    <h2>School Subjects</h2>
+    <h2 id="subjectFormTitle">Add a School Subject</h2>
+    <p class="muted">Create and manage subjects for Grades 9–12. You can add as many subjects as the school needs.</p>
+
+    <div class="settings-note">
+      Grades 9 and 10 do not use streams. Grades 11 and 12 require either Natural Science or Social Science.
+      Journalism is restricted to Grades 11 and 12 Social Science.
+    </div>
+
+    <form id="subjectForm" class="subject-form">
+      <input type="hidden" id="subjectId">
+
+      <div class="form-grid">
+        <div>
+          <label>Subject Code</label>
+          <input id="subjectCode" placeholder="Example: ENG101" required maxlength="30">
+        </div>
+        <div>
+          <label>Subject Name</label>
+          <input id="subjectName" placeholder="Example: English" required maxlength="100">
+        </div>
+        <div>
+          <label>Grade</label>
+          <select id="subjectGrade" required>
+            <option value="">Choose grade</option>
+            <option value="9">Grade 9</option>
+            <option value="10">Grade 10</option>
+            <option value="11">Grade 11</option>
+            <option value="12">Grade 12</option>
+          </select>
+        </div>
+        <div>
+          <label>Stream</label>
+          <select id="subjectStream" disabled>
+            <option value="">No stream (Grades 9–10)</option>
+            <option value="Natural Science">Natural Science</option>
+            <option value="Social Science">Social Science</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Description (Optional)</label>
+      <textarea id="subjectDescription" rows="2" placeholder="Short description of the subject"></textarea>
+
+      <div class="form-grid">
+        <div>
+          <label>Subject Type</label>
+          <select id="subjectOptional">
+            <option value="false">Compulsory</option>
+            <option value="true">Optional</option>
+          </select>
+        </div>
+        <div>
+          <label>Subject Status</label>
+          <select id="subjectStatus">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="primary" id="saveSubjectButton" type="submit">Add Subject</button>
+        <button class="secondary" id="cancelSubjectEdit" type="button" style="display:none" onclick="resetSubjectForm()">Cancel Edit</button>
+      </div>
+
+      <div id="subjectMessage" class="message"></div>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>All School Subjects</h2>
+    <p class="muted">Edit a subject or deactivate it when it is no longer taught. Deactivating preserves existing academic records.</p>
     <div class="table-wrap">
       <table>
         <thead><tr>
-          <th>Code</th><th>Subject</th><th>Grade</th><th>Optional</th><th>Status</th>
+          <th>Code</th>
+          <th>Subject</th>
+          <th>Grade</th>
+          <th>Stream</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th>Actions</th>
         </tr></thead>
-        <tbody id="subjectsTable"><tr><td colspan="5">Loading...</td></tr></tbody>
+        <tbody id="subjectsTable"><tr><td colspan="7">Loading...</td></tr></tbody>
       </table>
     </div>
   </div>
 </section>
 
 <!-- ACADEMIC YEARS -->
-
 <section id="years" class="section">
   <div class="panel">
     <h2>Academic Years</h2>
@@ -376,27 +404,20 @@ label{font-size:13px;font-weight:bold;display:block}
 </section>
 
 <!-- PAYMENT SETTINGS -->
-
 <section id="settings" class="section">
   <div class="panel">
     <h2>Registration Payment Settings</h2>
     <p class="muted">Set the bank account and registration fee students must use.</p>
-
     <div class="settings-note">Check the account information before saving.</div>
-
     <form id="settingsForm">
       <label>Bank Name</label>
       <input id="bankName" required>
-
       <label>Account Number</label>
       <input id="accountNumber" required>
-
       <label>Account Holder</label>
       <input id="accountHolder" required>
-
       <label>Registration Fee (ETB)</label>
       <input id="feeAmount" type="number" min="0.01" step="0.01" required>
-
       <button id="saveSettingsButton" class="primary" type="submit">Save Payment Settings</button>
     </form>
   </div>
@@ -437,18 +458,15 @@ function showSection(name) {
   document.querySelectorAll(".section").forEach(section => {
     section.classList.toggle("active",section.id === name);
   });
-
   document.querySelectorAll("nav button").forEach(button => {
     button.classList.toggle("active",button.dataset.section === name);
   });
-
   $("message").style.display = "none";
 }
 
 document.querySelectorAll("nav button").forEach(button => {
   button.addEventListener("click",() => showSection(button.dataset.section));
 });
-
 
 /* OVERVIEW */
 
@@ -467,13 +485,11 @@ async function loadOverview() {
     countRows("payments",q => q.eq("payment_status","Pending")),
     countRows("classes")
   ]);
-
   $("studentCount").textContent = students;
   $("teacherCount").textContent = teachers;
   $("pendingCount").textContent = payments;
   $("classCount").textContent = classes;
 }
-
 
 /* STUDENTS */
 
@@ -496,7 +512,6 @@ async function loadStudents() {
   `).join("") : '<tr><td colspan="5" class="empty">No students found.</td></tr>';
 }
 
-
 /* TEACHER DATA */
 
 async function loadTeachers() {
@@ -506,7 +521,6 @@ async function loadTeachers() {
     .order("created_at",{ascending:false});
 
   if(error) throw error;
-
   teachersData = data || [];
 
   $("teachersTable").innerHTML = teachersData.length ? teachersData.map(t => `
@@ -557,7 +571,6 @@ $("editTeacherSelect").addEventListener("change",event => {
 
 $("teacherForm").addEventListener("submit",async event => {
   event.preventDefault();
-
   const id = $("editTeacherSelect").value;
   if(!id) return notify("teacherEditMessage","Select a teacher first.","error");
 
@@ -574,16 +587,11 @@ $("teacherForm").addEventListener("submit",async event => {
       subject_specialization:$("editSpecialization").value.trim()
     };
 
-    const {error} = await supabaseClient
-      .from("teachers")
-      .update(changes)
-      .eq("id",id);
-
+    const {error} = await supabaseClient.from("teachers").update(changes).eq("id",id);
     if(error) throw error;
 
     notify("teacherEditMessage","Teacher profile updated successfully.");
     await loadTeachers();
-
   } catch(error) {
     console.error(error);
     notify("teacherEditMessage","Could not update teacher: " + error.message,"error");
@@ -593,6 +601,226 @@ $("teacherForm").addEventListener("submit",async event => {
   }
 });
 
+/* SUBJECT MANAGEMENT */
+
+function updateSubjectStreamOptions() {
+  const grade = $("subjectGrade").value;
+  const stream = $("subjectStream");
+
+  if(grade === "11" || grade === "12") {
+    stream.disabled = false;
+    stream.required = true;
+    stream.innerHTML = `
+      <option value="">Choose stream</option>
+      <option value="Natural Science">Natural Science</option>
+      <option value="Social Science">Social Science</option>
+    `;
+  } else {
+    stream.disabled = true;
+    stream.required = false;
+    stream.innerHTML = '<option value="">No stream (Grades 9–10)</option>';
+    stream.value = "";
+  }
+}
+
+$("subjectGrade").addEventListener("change",updateSubjectStreamOptions);
+
+function resetSubjectForm() {
+  $("subjectForm").reset();
+  $("subjectId").value = "";
+  $("subjectFormTitle").textContent = "Add a School Subject";
+  $("saveSubjectButton").textContent = "Add Subject";
+  $("cancelSubjectEdit").style.display = "none";
+  $("subjectMessage").style.display = "none";
+  updateSubjectStreamOptions();
+}
+
+function editSubject(id) {
+  const subject = subjectsData.find(s => String(s.id) === String(id));
+  if(!subject) return;
+
+  $("subjectId").value = subject.id;
+  $("subjectCode").value = subject.subject_code || "";
+  $("subjectName").value = subject.subject_name || "";
+  $("subjectGrade").value = String(subject.grade_level || "");
+  updateSubjectStreamOptions();
+  $("subjectStream").value = subject.stream || "";
+  $("subjectDescription").value = subject.description || "";
+  $("subjectOptional").value = String(Boolean(subject.is_optional));
+  $("subjectStatus").value = subject.subject_status || "Active";
+
+  $("subjectFormTitle").textContent = "Edit School Subject";
+  $("saveSubjectButton").textContent = "Save Subject Changes";
+  $("cancelSubjectEdit").style.display = "inline-block";
+  $("subjectMessage").style.display = "none";
+
+  showSection("subjects");
+  $("subjectFormTitle").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function renderSubjects() {
+  $("subjectsTable").innerHTML = subjectsData.length ? subjectsData.map(s => `
+    <tr>
+      <td>${safe(s.subject_code)}</td>
+      <td>${safe(s.subject_name)}</td>
+      <td>Grade ${safe(s.grade_level)}</td>
+      <td>${safe(s.stream || "—")}</td>
+      <td>${s.is_optional ? "Optional" : "Compulsory"}</td>
+      <td>${safe(s.subject_status)}</td>
+      <td>
+        <button class="action" onclick="editSubject('${safe(s.id)}')">Edit</button>
+        ${String(s.subject_status).toLowerCase() === "active"
+          ? `<button class="danger" onclick="changeSubjectStatus('${safe(s.id)}','Inactive')">Deactivate</button>`
+          : `<button class="secondary" onclick="changeSubjectStatus('${safe(s.id)}','Active')">Activate</button>`
+        }
+      </td>
+    </tr>
+  `).join("") : '<tr><td colspan="7" class="empty">No subjects found. Add your first subject above.</td></tr>';
+}
+
+async function loadSubjects() {
+  const {data,error} = await supabaseClient
+    .from("subjects")
+    .select("id,subject_code,subject_name,description,grade_level,stream,is_optional,subject_status")
+    .order("subject_name");
+
+  if(error) throw error;
+
+  subjectsData = data || [];
+  renderSubjects();
+  renderAssignmentSubjectOptions();
+  renderClassCheckboxes();
+}
+
+function renderAssignmentSubjectOptions() {
+  const currentValue = $("assignmentSubject").value;
+  const activeSubjects = subjectsData.filter(s =>
+    String(s.subject_status || "").toLowerCase() === "active"
+  );
+
+  $("assignmentSubject").innerHTML =
+    '<option value="">Choose one subject</option>' +
+    activeSubjects.map(s => `
+      <option value="${safe(s.id)}">
+        ${safe(s.subject_name)} — Grade ${safe(s.grade_level)}${s.stream ? " — " + safe(s.stream) : ""}
+      </option>
+    `).join("");
+
+  if(activeSubjects.some(s => String(s.id) === currentValue)) {
+    $("assignmentSubject").value = currentValue;
+  }
+}
+
+function validateSubjectDetails(grade,stream,name) {
+  if(!["9","10","11","12"].includes(grade)) {
+    return "Choose Grade 9, 10, 11 or 12.";
+  }
+
+  if((grade === "11" || grade === "12") &&
+     !["Natural Science","Social Science"].includes(stream)) {
+    return "Choose Natural Science or Social Science for Grades 11 and 12.";
+  }
+
+  if((grade === "9" || grade === "10") && stream) {
+    return "Grades 9 and 10 cannot have a stream.";
+  }
+
+  if(name.trim().toLowerCase() === "journalism" &&
+     !((grade === "11" || grade === "12") && stream === "Social Science")) {
+    return "Journalism is only allowed in Grade 11 or 12 Social Science.";
+  }
+
+  return null;
+}
+
+$("subjectForm").addEventListener("submit",async event => {
+  event.preventDefault();
+
+  const id = $("subjectId").value;
+  const grade = $("subjectGrade").value;
+  const stream = $("subjectStream").value || null;
+  const name = $("subjectName").value.trim();
+  const code = $("subjectCode").value.trim();
+
+  const validationError = validateSubjectDetails(grade,stream,name);
+  if(validationError) return notify("subjectMessage",validationError,"error");
+
+  if(!code || !name) {
+    return notify("subjectMessage","Enter both a subject code and subject name.","error");
+  }
+
+  const duplicate = subjectsData.find(s =>
+    String(s.subject_code).toLowerCase() === code.toLowerCase() &&
+    String(s.id) !== String(id)
+  );
+
+  if(duplicate) {
+    return notify("subjectMessage","That subject code is already in use. Choose another code.","error");
+  }
+
+  const subjectData = {
+    subject_code:code,
+    subject_name:name,
+    description:$("subjectDescription").value.trim() || null,
+    grade_level:grade,
+    stream:stream,
+    is_optional:$("subjectOptional").value === "true",
+    subject_status:$("subjectStatus").value
+  };
+
+  const button = $("saveSubjectButton");
+  button.disabled = true;
+  button.textContent = id ? "Saving changes..." : "Adding subject...";
+
+  try {
+    let result;
+
+    if(id) {
+      result = await supabaseClient.from("subjects")
+        .update(subjectData).eq("id",id);
+    } else {
+      result = await supabaseClient.from("subjects")
+        .insert(subjectData);
+    }
+
+    if(result.error) throw result.error;
+
+    notify("subjectMessage",id ? "Subject updated successfully." : "Subject added successfully.");
+
+    resetSubjectForm();
+    await loadSubjects();
+    await loadAssignmentOptions();
+  } catch(error) {
+    console.error("Subject save error:",error);
+    notify("subjectMessage","Could not save subject: " + error.message,"error");
+  } finally {
+    button.disabled = false;
+    button.textContent = $("subjectId").value ? "Save Subject Changes" : "Add Subject";
+  }
+});
+
+async function changeSubjectStatus(id,newStatus) {
+  const subject = subjectsData.find(s => String(s.id) === String(id));
+  if(!subject) return;
+
+  const action = newStatus === "Active" ? "activate" : "deactivate";
+  if(!confirm(`Are you sure you want to ${action} ${subject.subject_name}?`)) return;
+
+  try {
+    const {error} = await supabaseClient.from("subjects")
+      .update({subject_status:newStatus})
+      .eq("id",id);
+
+    if(error) throw error;
+
+    showMessage(`Subject ${action}d successfully.`);
+    await loadSubjects();
+    await loadAssignmentOptions();
+  } catch(error) {
+    console.error(error);
+    showMessage("Could not change subject status: " + error.message,"error");
+  }
+}
 
 /* LOAD ASSIGNMENT OPTIONS */
 
@@ -602,7 +830,7 @@ async function loadAssignmentOptions() {
       .select("id,class_name,grade_level,section,stream,academic_year")
       .order("grade_level"),
     supabaseClient.from("subjects")
-      .select("id,subject_name,subject_code,grade_level,subject_status")
+      .select("id,subject_name,subject_code,grade_level,stream,subject_status")
       .order("subject_name"),
     supabaseClient.from("academic_years")
       .select("id,year_name,is_current,year_status")
@@ -627,23 +855,24 @@ async function loadAssignmentOptions() {
       <option value="${safe(y.id)}">${safe(y.year_name)}${y.is_current ? " (Current)" : ""}</option>
     `).join("");
 
-  $("assignmentSubject").innerHTML =
-    '<option value="">Choose one subject</option>' +
-    subjectsData.map(s => `
-      <option value="${safe(s.id)}">${safe(s.subject_name)} — ${safe(s.grade_level)}</option>
-    `).join("");
-
+  renderSubjects();
+  renderAssignmentSubjectOptions();
   renderClassCheckboxes();
 }
 
 function renderClassCheckboxes() {
-  const selectedYear = $("assignmentYear").value;
+  const subjectId = $("assignmentSubject").value;
+  const selectedSubject = subjectsData.find(s => String(s.id) === String(subjectId));
+
+  if(!selectedSubject) {
+    $("classCheckboxes").innerHTML = '<p class="muted">Choose a subject first to see matching classes.</p>';
+    return;
+  }
 
   const available = classesData.filter(c => {
-    if(!selectedYear) return true;
-    // The existing class schema exposes academic_year as a text field.
-    // Academic-year filtering is done through the assignment year selection.
-    return true;
+    const sameGrade = String(c.grade_level) === String(selectedSubject.grade_level);
+    const sameStream = String(c.stream || "") === String(selectedSubject.stream || "");
+    return sameGrade && sameStream;
   });
 
   $("classCheckboxes").innerHTML = available.length ? available.map(c => `
@@ -651,11 +880,12 @@ function renderClassCheckboxes() {
       <input type="checkbox" name="assignmentClass" value="${safe(c.id)}">
       <span>${safe(c.class_name)} — Grade ${safe(c.grade_level)} — Section ${safe(c.section)}${c.stream ? " — " + safe(c.stream) : ""}</span>
     </label>
-  `).join("") : '<p class="muted">No classes found.</p>';
+  `).join("") : '<p class="muted">No classes match this subject grade and stream.</p>';
 }
 
+$("assignmentSubject").addEventListener("change",renderClassCheckboxes);
+
 $("assignmentYear").addEventListener("change",() => {
-  renderClassCheckboxes();
   loadCurrentAssignments();
 });
 
@@ -682,15 +912,16 @@ async function loadCurrentAssignments() {
 
   const teacher = teachersData.find(t => String(t.id) === String(teacherId));
   const year = yearsData.find(y => String(y.id) === String(yearId));
-
   const subjectIds = [...new Set(rows.map(r => String(r.subject_id)))];
-  const subjectNames = subjectIds.map(id =>
-    subjectsData.find(s => String(s.id) === id)?.subject_name || "Unknown subject"
-  );
+
+  const subjectNames = subjectIds.map(id => {
+    const s = subjectsData.find(item => String(item.id) === id);
+    return s ? `${s.subject_name}${s.stream ? " (" + s.stream + ")" : ""}` : "Unknown subject";
+  });
 
   const classNames = rows.map(r => {
     const c = classesData.find(item => String(item.id) === String(r.class_id));
-    return c ? `${c.class_name} — Grade ${c.grade_level} — Section ${c.section}` : "Unknown class";
+    return c ? `${c.class_name} — Grade ${c.grade_level} — Section ${c.section}${c.stream ? " — " + c.stream : ""}` : "Unknown class";
   });
 
   $("currentAssignments").innerHTML = `
@@ -702,7 +933,6 @@ async function loadCurrentAssignments() {
     ${subjectIds.length > 1 ? '<p class="badge">Warning: multiple subjects are currently assigned.</p>' : ''}
   `;
 }
-
 
 /* SAVE TEACHER ASSIGNMENTS */
 
@@ -732,23 +962,25 @@ $("assignmentForm").addEventListener("submit",async event => {
     return notify("assignmentMessage","The selected teacher, year or subject could not be found.","error");
   }
 
-  const selectedClasses = classIds.map(id =>
-    classesData.find(c => String(c.id) === String(id))
-  );
+  if(String(subject.subject_status).toLowerCase() !== "active") {
+    return notify("assignmentMessage","This subject is inactive and cannot be assigned.","error");
+  }
+
+  const selectedClasses = classIds.map(id => classesData.find(c => String(c.id) === String(id)));
 
   if(selectedClasses.some(c => !c)) {
     return notify("assignmentMessage","One or more selected classes are invalid.","error");
   }
 
-  // Prevent assigning a subject to a grade it does not belong to.
-  const wrongGrade = selectedClasses.find(c =>
-    String(c.grade_level) !== String(subject.grade_level)
+  const wrongClass = selectedClasses.find(c =>
+    String(c.grade_level) !== String(subject.grade_level) ||
+    String(c.stream || "") !== String(subject.stream || "")
   );
 
-  if(wrongGrade) {
+  if(wrongClass) {
     return notify(
       "assignmentMessage",
-      `The subject ${subject.subject_name} is for Grade ${subject.grade_level}. It cannot be assigned to ${wrongGrade.class_name}, Grade ${wrongGrade.grade_level}.`,
+      `This subject does not match ${wrongClass.class_name}'s grade and stream.`,
       "error"
     );
   }
@@ -767,7 +999,6 @@ $("assignmentForm").addEventListener("submit",async event => {
   );
 
   try {
-    // Remove only this teacher's assignments for this academic year.
     const {error:deleteError} = await supabaseClient
       .from("teacher_class_subjects")
       .delete()
@@ -788,7 +1019,6 @@ $("assignmentForm").addEventListener("submit",async event => {
       .insert(newRows);
 
     if(insertError) {
-      // Best-effort restoration of the old assignments.
       if(previousRows.length) {
         const {error:restoreError} = await supabaseClient
           .from("teacher_class_subjects")
@@ -796,9 +1026,7 @@ $("assignmentForm").addEventListener("submit",async event => {
 
         if(restoreError) {
           console.error("Assignment restoration failed:",restoreError);
-          throw new Error(
-            "New assignments failed and the old assignments could not be restored. Please inspect teacher_class_subjects."
-          );
+          throw new Error("New assignments failed and the old assignments could not be restored. Please inspect teacher_class_subjects.");
         }
       }
       throw insertError;
@@ -807,7 +1035,6 @@ $("assignmentForm").addEventListener("submit",async event => {
     notify("assignmentMessage","Teacher assignments saved successfully.");
     await loadAssignmentOptions();
     await loadCurrentAssignments();
-
   } catch(error) {
     console.error("Assignment save error:",error);
     notify("assignmentMessage","Could not save assignments: " + error.message,"error");
@@ -816,7 +1043,6 @@ $("assignmentForm").addEventListener("submit",async event => {
     button.textContent = "Save Teacher Assignments";
   }
 });
-
 
 /* PAYMENTS */
 
@@ -830,10 +1056,7 @@ async function loadPayments() {
 
   $("paymentsTable").innerHTML = data.length ? data.map(p => {
     const s = p.students;
-    const name = s
-      ? [s.first_name,s.middle_name,s.last_name].filter(Boolean).join(" ")
-      : "Student #" + p.student_id;
-
+    const name = s ? [s.first_name,s.middle_name,s.last_name].filter(Boolean).join(" ") : "Student #" + p.student_id;
     const canVerify = p.payment_type === "Registration" && p.payment_status === "Pending";
 
     return `<tr>
@@ -870,7 +1093,6 @@ async function verifyPayment(paymentId) {
   }
 }
 
-
 /* CLASSES */
 
 async function loadClasses() {
@@ -883,33 +1105,14 @@ async function loadClasses() {
 
   $("classesTable").innerHTML = data.length ? data.map(c => `
     <tr>
-      <td>${safe(c.class_name)}</td><td>${safe(c.grade_level)}</td>
-      <td>${safe(c.section)}</td><td>${safe(c.academic_year)}</td>
+      <td>${safe(c.class_name)}</td>
+      <td>${safe(c.grade_level)}</td>
+      <td>${safe(c.section)}</td>
+      <td>${safe(c.academic_year)}</td>
       <td>${safe(c.class_status)}</td>
     </tr>
   `).join("") : '<tr><td colspan="5" class="empty">No classes found.</td></tr>';
 }
-
-
-/* SUBJECTS */
-
-async function loadSubjects() {
-  const {data,error} = await supabaseClient
-    .from("subjects")
-    .select("subject_code,subject_name,grade_level,is_optional,subject_status")
-    .order("subject_name");
-
-  if(error) throw error;
-
-  $("subjectsTable").innerHTML = data.length ? data.map(s => `
-    <tr>
-      <td>${safe(s.subject_code)}</td><td>${safe(s.subject_name)}</td>
-      <td>${safe(s.grade_level)}</td><td>${s.is_optional ? "Yes" : "No"}</td>
-      <td>${safe(s.subject_status)}</td>
-    </tr>
-  `).join("") : '<tr><td colspan="5" class="empty">No subjects found.</td></tr>';
-}
-
 
 /* ACADEMIC YEARS */
 
@@ -923,13 +1126,14 @@ async function loadYears() {
 
   $("yearsTable").innerHTML = data.length ? data.map(y => `
     <tr>
-      <td>${safe(y.year_name)}</td><td>${safe(y.start_date)}</td>
-      <td>${safe(y.end_date)}</td><td>${safe(y.year_status)}</td>
+      <td>${safe(y.year_name)}</td>
+      <td>${safe(y.start_date)}</td>
+      <td>${safe(y.end_date)}</td>
+      <td>${safe(y.year_status)}</td>
       <td>${y.is_current ? "Yes" : "No"}</td>
     </tr>
   `).join("") : '<tr><td colspan="5" class="empty">No academic years found.</td></tr>';
 }
-
 
 /* PAYMENT SETTINGS */
 
@@ -988,7 +1192,6 @@ $("settingsForm").addEventListener("submit",async event => {
   }
 });
 
-
 /* TEACHER INVITATION CODES */
 
 function codeMessage(text,type="success") {
@@ -1039,7 +1242,6 @@ function hideGeneratedCode() {
   $("codeMessage").style.display = "none";
 }
 
-
 /* ADMIN STARTUP */
 
 async function startDashboard() {
@@ -1084,7 +1286,6 @@ async function startDashboard() {
         "error"
       );
     }
-
   } catch(error) {
     console.error(error);
     showMessage(error.message,"error");
